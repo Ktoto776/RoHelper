@@ -146,7 +146,7 @@ end function parseCSharpClass(class,self)
     else return class
     end
 end
-local change = {"script","Roblox","UDim","UDim2","PixelsSize"}
+local change = {"script","Roblox","UDim","UDim2","PixelsSize","UI"}
 for _,v in pairs(change) do changeEnvironment(v,parseCSharpClass(_ENV[v])) end
 if not script.permissions:isPermissionGranted("os.time") then
     changeEnvironment("os",nil)

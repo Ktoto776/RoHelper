@@ -20,6 +20,13 @@
             "ru":"Класс создания нового UDim",
             "en":"Class for creating a new UDim"
         }
+    },"UI":{
+        "type":"Class",
+        "ClassName":"UIInstanceCreator",
+        "Description":{
+            "ru":"Класс создания элементов UI",
+            "en":"Class for creating a UI elements"
+        }
     },"UDim2":{
         "type":"Class",
         "ClassName":"UDim2Creator",

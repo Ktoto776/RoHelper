@@ -33,6 +33,7 @@ static class Program
         UserData.RegisterType<LuaProgramSync>();
         UserData.RegisterType<JoinedGameData>();
         UserData.RegisterType<LuaPromiseReturn>();
+        UserData.RegisterType(typeof(UIInstanceCreator));
         LuaProgramSync._initClass();
         LogReader.StartReader();
         loadEmbeddedAddons();

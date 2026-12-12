@@ -60,11 +60,14 @@ class ScriptWindowForm : Form
     }
 }
 
-class ScriptWindow
+class ScriptWindow :UINode
 {
     [MoonSharpHidden]
     public ScriptMethods methods;
+    [MoonSharpHidden]
     private ScriptWindowForm form;
+    [MoonSharpHidden]
+    public override Control control{get=>form}
     public LuaScript.LuaEvent VisibleChanged;
     public bool isVisible{
         get=>form.Visible;
