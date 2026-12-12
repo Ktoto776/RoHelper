@@ -33,7 +33,12 @@ static class Program
         UserData.RegisterType<LuaProgramSync>();
         UserData.RegisterType<JoinedGameData>();
         UserData.RegisterType<LuaPromiseReturn>();
+        UserData.RegisterType(typeof(UDim_Creator));
+        UserData.RegisterType(typeof(UDim2_Creator));
+        UserData.RegisterType(typeof(PixelsSize_Creator));
         UserData.RegisterType(typeof(UIInstanceCreator));
+        // UI Types
+        UserData.RegisterType<LuaTextLabel>();
         LuaProgramSync._initClass();
         LogReader.StartReader();
         loadEmbeddedAddons();

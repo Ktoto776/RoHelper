@@ -8,6 +8,7 @@ local oldENV = {
     type=type,
     classGetMembersWriteTypes=classGetMembersWriteTypes,
     getClassTypeName=getClassTypeName,
+    _setField=_setField,
     os=os,
 } local scriptClass = _ENV.script
 function newENV.wait(sec)
@@ -102,10 +103,12 @@ end function parseCSharpClass(class,self)
                     error("field '"..name.."' is not exists in class "..className,2)
                 end
                 if t~=newENV.typeof(val) then
-                    error("type error for field '"..name.."' in class "..className..
-                    ", expected: "..t.." (got: "..newENV.typeof(val)..")",2)
+                    if not oldENV._setField(class,name,parsedToCS[val] or val) then
+                        error("type error for field '"..name.."' in class "..className..
+                        ", expected: "..t.." (got: "..newENV.typeof(val)..")",2)
+                    end
+                else class[name] = parsedToCS[val] or val
                 end
-                class[name] = parsedToCS[val] or val
             end,
             __pairs=function(_)
                 error("Pairs is not supported")

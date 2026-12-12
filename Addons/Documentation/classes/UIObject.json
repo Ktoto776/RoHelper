@@ -1,0 +1,52 @@
+{
+    "ClassName":"UIObject",
+    "Inherited":["UINode"],
+    "isAbstract":true,
+    "Members":{
+        "Parent":{
+            "memberType":"Property",
+            "valueType":"UINode?",
+            "isReadOnly":false,
+            "Description":{
+                "en":"The parent of this UI object",
+                "ru":"Родитель этого обьекта интерфейса"
+            }
+        },
+        "Visible":{
+            "memberType":"Property",
+            "valueType":"bool",
+            "isReadOnly":false,
+            "Description":{
+                "en":"Determines whether a ui object is visible",
+                "ru":"Определяет видно ли обьект"
+            }
+        },
+        "Enabled":{
+            "memberType":"Property",
+            "valueType":"bool",
+            "isReadOnly":false,
+            "Description":{
+                "en":"Determines whether a ui object is enabled",
+                "ru":"Определяет включён ли обьект"
+            }
+        },
+        "Position":{
+            "memberType":"Property",
+            "valueType":"UDim2",
+            "isReadOnly":false,
+            "Description":{
+                "en":"Position of this UI object",
+                "ru":"Позиция этого UI обьекта"
+            }
+        },
+        "Size":{
+            "memberType":"Property",
+            "valueType":"UDim2",
+            "isReadOnly":false,
+            "Description":{
+                "en":"Size of this UI object",
+                "ru":"Размер этого UI обьекта"
+            }
+        }
+    }
+}

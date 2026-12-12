@@ -1,0 +1,15 @@
+{
+    "ClassName":"UINode",
+    "isAbstract":true,
+    "Members":{
+        "Name":{
+            "memberType":"Property",
+            "valueType":"string",
+            "isReadOnly":false,
+            "Description":{
+                "en":"The name of this object, for use in code",
+                "ru":"Имя этого обьекта, для использования в коде"
+            }
+        }
+    }
+}

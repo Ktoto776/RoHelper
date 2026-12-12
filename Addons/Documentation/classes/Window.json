@@ -1,5 +1,6 @@
 {
     "ClassName":"Window",
+    "Inherited":["UINode"],
     "Members":{
         "isVisible":{
             "memberType":"Property",
@@ -145,6 +146,14 @@
             "Description":{
                 "en":"Hide the window",
                 "ru":"Скрывает окно"
+            }
+        },"Text":{
+            "memberType":"Property",
+            "valueType":"string",
+            "isReadOnly":false,
+            "Description":{
+                "en":"The title of this window",
+                "ru":"Заголовок этого окна"
             }
         }
     }

@@ -1,4 +1,5 @@
 ﻿using System.Reflection;
+using System.Windows.Markup;
 using MoonSharp.Interpreter;
 using MoonSharp.Interpreter.Debugging;
 
@@ -31,12 +32,16 @@ class LuaScript
     public SyntaxErrorException? SyntaxError;
     private string? lastError;
     public void InitGlobals(){
-        luaScript.Globals["getClassTypeName"] = (Func<object,string>)((obj)=>
-            {return GetLuaClassName(obj.GetType());});
+        luaScript.Globals["getClassTypeName"] = (Func<object,string>)((obj)=>{
+            if (obj is Type type) return GetLuaClassName(type);
+            return GetLuaClassName(obj.GetType());
+        });
         luaScript.Globals["classGetMembersWriteTypes"] = (Func<object?,Table?>)((obj)=>{
             if (obj==null) return null;
             var result = new Table(luaScript); //<string,bool|string>
-            var members = obj.GetType().GetMembers();
+            MemberInfo[] members;
+            if (obj is Type type) members = type.GetMembers();
+            else members = obj.GetType().GetMembers();
             foreach (var member in members){
                 result[member.Name] = true;
                 if (member.MemberType==MemberTypes.Property){
@@ -45,6 +50,17 @@ class LuaScript
                 }
             }
             return result;
+        });
+        luaScript.Globals["_setField"] = (Func<object,string,object,bool>)((obj,name,value)=>{
+            try{
+                PropertyInfo? prop = obj.GetType().GetProperty(name);
+                if (prop != null && prop.CanWrite){
+                    prop.SetValue(obj, value);
+                    return true;
+                }else return false;
+            }catch{
+                return false;
+            }
         });
         luaScript.Globals["_changeEnvironment"] = (Action<string,DynValue>)((name,value)=>{
             luaScript.Globals[name] = value;
@@ -62,6 +78,7 @@ class LuaScript
         luaScript.Globals["_changeEnvironment"] = DynValue.Nil;
         luaScript.Globals["_setLastError"] = DynValue.Nil;
         luaScript.Globals["getClassTypeName"] = DynValue.Nil;// Lua alternative: typeof()
+        luaScript.Globals["_setField"] = DynValue.Nil;
         globalsInited = true;
     }
     public bool globalsInited = false;
@@ -220,11 +237,11 @@ class LuaScript
             lock (_lock)Coroutines.Add(coroutine.Coroutine);
             _newCoroutineStarted.Set();
         });
-        luaScript.Globals["UDim"] = new UDim_Creator(luaScript);
-        luaScript.Globals["PixelsSize"] = new PixelsSize_Creator(luaScript);
-        luaScript.Globals["UDim2"] = new UDim2_Creator(luaScript);
         luaScript.Globals["script"] = scriptMethods;
-        luaScript.Globals["UI"] = UIInstanceCreator;
+        luaScript.Globals["UDim"] = UDim_Creator.obj;
+        luaScript.Globals["PixelsSize"] = PixelsSize_Creator.obj;
+        luaScript.Globals["UDim2"] = UDim2_Creator.obj;
+        luaScript.Globals["UI"] = UIInstanceCreator.obj;
     }
     [MoonSharpUserData]
     public class LuaEvent{
@@ -314,7 +331,9 @@ class LuaScript
         [typeof(JoinedGameData)]="JoinedGameData",
         [typeof(LogLine)]="LogLine",
         [typeof(LuaPromiseReturn)]="PromiseReturn",
-        [typeof(UIInstanceCreator)]="UIInstanceCreator"
+        [typeof(UIInstanceCreator)]="UIInstanceCreator",
+        [typeof(LuaTextLabel)]="TextLabel",
+        [typeof(UINode)]="UINode",
     }; public static string GetLuaClassName(Type t){
         if (typesNameInLua.TryGetValue(t,out var typeName)) return typeName;
         return "unknown";

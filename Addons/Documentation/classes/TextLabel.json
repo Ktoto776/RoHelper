@@ -1,0 +1,16 @@
+{
+    "ClassName":"TextLabel",
+    "Inherited":["UIObject"],
+    "isAbstract":true,
+    "Members":{
+        "Text":{
+            "memberType":"Property",
+            "valueType":"string",
+            "isReadOnly":false,
+            "Description":{
+                "en":"Text of this TextLabel",
+                "ru":"Текст этого TextLabel"
+            }
+        }
+    }
+}

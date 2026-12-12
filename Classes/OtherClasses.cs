@@ -1,4 +1,5 @@
 ﻿using System.Globalization;
+using System.Windows;
 using MoonSharp.Interpreter;
 
 namespace RoHelper;
@@ -22,10 +23,10 @@ public class UDim{
         }
     }
     [MoonSharpHidden]
-    public void CloneFrom(UDim uDim){
+    public void CloneFrom(UDim uDim,bool doRunEvent=true){
         _Scale = uDim.Scale;
         _Offset = uDim.Offset;
-        changedEvent?.Invoke(this,EventArgs.Empty);
+        if (doRunEvent) changedEvent?.Invoke(this,EventArgs.Empty);
     }
     private void UDimInit(double scale=0, int offset=0){
         _Scale = scale; _Offset = offset;
@@ -34,19 +35,16 @@ public class UDim{
     public UDim(double scale){UDimInit(scale);} 
     public UDim(double scale, int offset){UDimInit(scale,offset);} 
     public UDim(double scale, double offset){UDimInit(scale,(int)(offset));}
-} [MoonSharpUserData] 
-public class UDim_Creator{
-    private Script script;
-    public DynValue _new(double scale =0,int offset =0){
-        return DynValue.FromObject(script,new UDim(scale,offset));
+} public static class UDim_Creator{
+    [MoonSharpHidden]
+    public static DynValue obj = UserData.CreateStatic(typeof(UDim_Creator));
+    public static UDim _new(double scale =0,int offset =0){
+        return new(scale,offset);
     }
-    public DynValue fromScale(double scale=0){
-        return DynValue.FromObject(script,new UDim(scale));
-    } public DynValue fromOffset(int offset=0){
-        return DynValue.FromObject(script,new UDim(0,offset));
-    }
-    public UDim_Creator(Script script){
-        this.script = script;
+    public static UDim fromScale(double scale=0){
+        return new(scale);
+    } public static UDim fromOffset(int offset=0){
+        return new(0,offset);
     }
 }
 [MoonSharpUserData]
@@ -64,6 +62,12 @@ public class UDim2{
             changedEvent?.Invoke(this,EventArgs.Empty);
         }
     } [MoonSharpHidden]
+    public void CloneFrom(UDim2 clone){
+        _X.CloneFrom(clone.X,false);
+        _Y.CloneFrom(clone.Y,false);
+        changedEvent?.Invoke(this,EventArgs.Empty);
+    }
+    [MoonSharpHidden]
     public EventHandler? changedEvent;
     public UDim2(UDim? x, UDim? y){
         if (x!=null) _X.CloneFrom(x);
@@ -72,23 +76,20 @@ public class UDim2{
         _Y.changedEvent += (_,_)=>changedEvent?.Invoke(this,EventArgs.Empty);
     } [MoonSharpHidden]
     static public UDim2 Clone(UDim2 uDim2){return new(uDim2.X,uDim2.Y);}
-} [MoonSharpUserData]
-public class UDim2_Creator{
-    private Script script;
-    public DynValue _new(UDim? x, UDim? y){
-        return DynValue.FromObject(script,new UDim2(x,y));
+} public static class UDim2_Creator{
+    [MoonSharpHidden]
+    public static DynValue obj = UserData.CreateStatic(typeof(UDim2_Creator));
+    public static UDim2 _new(UDim? x, UDim? y){
+        return new(x,y);
     }
-    public DynValue fromScale(double xScale=0,double yScale =0){
+    public static UDim2 fromScale(double xScale=0,double yScale =0){
         UDim x = new(xScale,0);
         UDim y = new(yScale,0);
-        return DynValue.FromObject(script,new UDim2(x,y));
-    } public DynValue fromOffset(int xOffset=0,int yOffset =0){
+        return new(x,y);
+    } public static UDim2 fromOffset(int xOffset=0,int yOffset =0){
         UDim x = new(0,xOffset);
         UDim y = new(0,yOffset);
-        return DynValue.FromObject(script,new UDim2(x,y));
-    }
-    public UDim2_Creator(Script script){
-        this.script = script;
+        return new(x,y);
     }
 }
 
@@ -123,19 +124,17 @@ public class PixelsSize{
         RawSet(width,height);
     }
 } [MoonSharpUserData]
-class PixelsSize_Creator{
-    private Script script;
-    public DynValue _new(int width =0, int height =0){
-        return DynValue.FromObject(script,new PixelsSize(width,height));
+public static class PixelsSize_Creator{
+    [MoonSharpHidden]
+    public static DynValue obj = UserData.CreateStatic(typeof(PixelsSize_Creator));
+    public static PixelsSize _new(int width =0, int height =0){
+        return new(width,height);
     }
     private static Rectangle ScreenBounds = (Screen.PrimaryScreen?? Screen.AllScreens.First()).Bounds;
-    public DynValue fromScreenScale(double widthScale=0, double heightScale =0){
+    public static PixelsSize fromScreenScale(double widthScale=0, double heightScale =0){
         int width = (int)(ScreenBounds.Width*widthScale);
         int height = (int)(ScreenBounds.Height*heightScale);
-        return DynValue.FromObject(script,new PixelsSize(width,height));
-    }
-    public PixelsSize_Creator(Script script){
-        this.script = script;
+        return new(width,height);
     }
 }
 

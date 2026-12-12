@@ -1,5 +1,7 @@
 ﻿print(123)
 
+-- if true then return end
+
 local trayButton = script:getTrayMenuButton()
 local window = script:createWindow("")
 
@@ -7,6 +9,14 @@ if not window or not trayButton then error("PERMISSIONS ERROR") end
 
 local size = PixelsSize.fromScreenScale(0.5,0.5)
 window.MinimumSize = size
+
+window:Show()
+
+print(UI)
+local text = UI.CreateTextLabel()
+text.Text = "TEST"
+text.Parent = window
+text.Size = UDim2.fromScale(1,1)
 
 print(1,tostring(os),1)
 
@@ -21,10 +31,10 @@ end)
 --     print("LOL")
 -- end
 
-Roblox.logReader.NewLogLineEvent:Connect(function(log)
-    -- if log.Data~="leaveUGCGameInternal"and not string.find(log.Data,"NoReload") then return end
-    print(("("..log.logLevel..")"..log.logType.." ").."["..log.Sender.."]",log.Data)
-end)
+-- Roblox.logReader.NewLogLineEvent:Connect(function(log)
+--     -- if log.Data~="leaveUGCGameInternal"and not string.find(log.Data,"NoReload") then return end
+--     print(("("..log.logLevel..")"..log.logType.." ").."["..log.Sender.."]",log.Data)
+-- end)
 
 Roblox.logReader.Joining:Connect(function()
     print("Joining")

@@ -29,6 +29,11 @@ class ScriptWindowForm : Form
             }
         }
     }
+    public void refreshText(String text){
+        if (text=="")
+            Text = scriptWindow.methods.DisplayName;
+        else Text = text+" - "+scriptWindow.methods.DisplayName;
+    }
     protected override void OnLoad(EventArgs e)
     {
         base.OnLoad(e);
@@ -67,7 +72,7 @@ class ScriptWindow :UINode
     [MoonSharpHidden]
     private ScriptWindowForm form;
     [MoonSharpHidden]
-    public override Control control{get=>form}
+    public override Control control{get=>form;}
     public LuaScript.LuaEvent VisibleChanged;
     public bool isVisible{
         get=>form.Visible;
@@ -137,15 +142,21 @@ class ScriptWindow :UINode
     public PixelsSize ClientSize{
         get=>new(form.ClientSize.Width,form.ClientSize.Height);
     }
+    private string _text = "";
+    public string Text{
+        get=>_text;
+        set{
+            _text = value;
+            form.refreshText(value);
+        }
+    }
     public LuaScript.LuaEvent ClientSizeChanged;
     private string SaveName;
-    public string Name;
     public LuaScript.LuaEvent SizeChanged;
     public LuaScript.LuaEvent MaximumSizeChanged;
     public LuaScript.LuaEvent MinimumSizeChanged;
     public ScriptWindow(ScriptMethods methods,string Name){
         this.methods = methods;
-        this.Name = Name;
         Destroying = new(methods.script);
         VisibleChanged = new(methods.script);
         SizeChanged = new(methods.script);
@@ -155,7 +166,10 @@ class ScriptWindow :UINode
         SaveName = methods.script.scriptName;
         if (Name!="") SaveName = SaveName+"_-_"+Name;
         form = new(this,SaveName);
+        form.refreshText("");
+        this.Name = Name;
         form.ClientSizeChanged += (_,_)=>ClientSizeChanged.trigger();
+        setEvents();
         _Size.RawSet(form.Width,form.Height);
         _MinimumSize.RawSet(form.MinimumSize.Width,form.MinimumSize.Height);
         _MaximumSize.RawSet(form.MaximumSize.Width,form.MaximumSize.Height);

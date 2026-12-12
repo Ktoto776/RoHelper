@@ -1,6 +1,20 @@
 {
     "ClassName":"UIInstanceCreator",
     "Members":{
-        
+        "CreateTextLabel":{
+            "memberType":"Method",
+            "isWithSelf":false,
+            "Args":[],
+            "Returns":[
+                {
+                    "name":"label",
+                    "type":"TextLabel"   
+                }
+            ],
+            "Description":{
+                "en":"Creates new text label(UI)",
+                "ru":"Создаёт новый текст"
+            }
+        }
     }
 }
