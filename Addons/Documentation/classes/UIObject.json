@@ -14,7 +14,7 @@
         },
         "Visible":{
             "memberType":"Property",
-            "valueType":"bool",
+            "valueType":"boolean",
             "isReadOnly":false,
             "Description":{
                 "en":"Determines whether a ui object is visible",
@@ -23,7 +23,7 @@
         },
         "Enabled":{
             "memberType":"Property",
-            "valueType":"bool",
+            "valueType":"boolean",
             "isReadOnly":false,
             "Description":{
                 "en":"Determines whether a ui object is enabled",

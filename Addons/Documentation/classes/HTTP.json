@@ -1,6 +1,68 @@
 {
     "ClassName":"HTTP",
     "Members":{
-        
+        "Fetch":{
+            "memberType":"Method",
+            "isWithSelf":true,
+            "Args":[
+                {
+                    "name":"URL",
+                    "type":"string",
+                    "description":{
+                        "en":"The URL to which the request should be made",
+                        "ru":"URL-адрес, по которому должен быть выполнен запрос"
+                    }
+                }
+            ],
+            "Returns":[
+                {
+                    "name":"response",
+                    "type":"string",
+                    "description":{
+                        "en":"Data obtained from this request",
+                        "ru":"Данные, полученные с этого запроса"
+                    }
+                }
+            ],
+            "Description":{
+                "en":"Fetching data via URL, returns an error if the request code is not equal to 2**",
+                "ru":"Получение данных по URL, возвращает ошибку если код запроса не равен 2**"
+            }
+        },"GetAsync":{
+            "memberType":"Method",
+            "isWithSelf":true,
+            "Args":[
+                {
+                    "name":"URL",
+                    "type":"string",
+                    "description":{
+                        "en":"The URL to which the request should be made",
+                        "ru":"URL-адрес, по которому должен быть выполнен запрос"
+                    }
+                },{
+                    "name":"Headers",
+                    "type":"table",
+                    "dType":"@httpHeader",
+                    "description":{
+                        "en":"Headers for this request",
+                        "ru":"Заголовки для этого запроса"
+                    }
+                }
+            ],
+            "Returns":[
+                {
+                    "name":"response",
+                    "type":"HTTPResponse",
+                    "description":{
+                        "en":"Response",
+                        "ru":"Ответ"
+                    }
+                }
+            ],
+            "Description":{
+                "en":"Sends a GET request to the server",
+                "ru":"Отправляет GET-запрос на сервер"
+            }
+        }
     }
 }

@@ -40,11 +40,13 @@ class LuaPromiseReturn{
             resDArgs = args;
             foreach (var pausedScr in pausedCoroutines){
                 var luaScript = pausedScr.Key;
-                foreach (var pausedCoroutine in pausedScr.Value){
-                    luaScript.CoroutinesArgs[pausedCoroutine] = args;
-                    luaScript.PausedCoroutines.Remove(pausedCoroutine);
-                } luaScript._eventPausedUnlock.Set();
-            }
+                lock (luaScript._lock){
+                    foreach (var pausedCoroutine in pausedScr.Value){
+                        luaScript.CoroutinesArgs[pausedCoroutine] = args;
+                        luaScript.PausedCoroutines.Remove(pausedCoroutine);
+                    } luaScript._eventPausedUnlock.Set();
+                }
+            } pausedCoroutines.Clear();
         }
     }
     [MoonSharpHidden]
@@ -54,10 +56,12 @@ class LuaPromiseReturn{
             foreach (var pausedScr in pausedCoroutines){
                 var luaScript = pausedScr.Key;
                 var dargs = getValuesFromObjects(luaScript.luaScript,args);
-                foreach (var pausedCoroutine in pausedScr.Value){
-                    luaScript.CoroutinesArgs[pausedCoroutine] = dargs;
-                    luaScript.PausedCoroutines.Remove(pausedCoroutine);
-                } luaScript._eventPausedUnlock.Set();
+                lock (luaScript._lock){
+                    foreach (var pausedCoroutine in pausedScr.Value){
+                        luaScript.CoroutinesArgs[pausedCoroutine] = dargs;
+                        luaScript.PausedCoroutines.Remove(pausedCoroutine);
+                    } luaScript._eventPausedUnlock.Set();
+                }
             } pausedCoroutines.Clear();
         }
     }

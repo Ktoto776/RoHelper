@@ -100,7 +100,7 @@ class LuaScript
             else StopScript();
         }
     }
-    private readonly object _lock = new object();
+    public readonly object _lock = new object();
     private HashSet<Coroutine> Coroutines = new();
     public void startCoroutine(Coroutine coroutine, DynValue[]? args =null){
         lock (_lock){

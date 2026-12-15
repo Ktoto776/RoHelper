@@ -69,8 +69,7 @@ local function parseReturnInputs(level,...)
         if className=="PromiseReturn" then
             local tab = v.Connect(scriptClass)
             for _,vv in ipairs(parseReturnInputs(level+1,tab and table.unpack(tab)
-                or
-                coroutine.yield(scriptClass)
+                or coroutine.yield(scriptClass)
             )) do
                 table.insert(res,vv)
             end

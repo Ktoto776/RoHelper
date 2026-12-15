@@ -72,7 +72,7 @@ while not script.permissions:PermissionRequest("network") do
     print("User is't granted network access. New try in 1 sec")
     task.wait(1)
 end local HTTP = script:getHTTPService()
-print(HTTP)
+print(HTTP.Fetch("https://google.com/lololoo"))
 
 -- Roblox.logReader.SuccessLeftEvent:Connect(function()
 --     print("Why you leave from this server?")

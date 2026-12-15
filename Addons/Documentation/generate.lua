@@ -27,12 +27,13 @@ local function listfiles(path)
     end return files
 end
 
-local function readfile(path)
+local function readfile(path,catchError)
     local file,err = io.open(path, "r")
     if file then
         local content = file:read("*all")
         file:close() return content
-    else error("Error to open file: err")
+    elseif not catchError then
+        error("Error to open file: err")
     end
 end
 
@@ -56,6 +57,22 @@ local outFolder = "./.difinitions/"
 local outClassesFolder = outFolder.."classes/"
 makefolder(outFolder)
 makefolder(outClassesFolder)
+
+local problems = {}
+
+local function getValue(value)
+    if not value then return value end
+    if string.sub(value,1,1)=="@" then
+        local markerName = string.sub(value,2)
+        local data = readfile("markers/"..markerName,true)
+        if not data then
+            print("- Marker '"..markerName.."' isn't exists!")
+            table.insert(problems,"@ Marker '"..markerName.."' isn't exists!")
+        else data = string.gsub(data,"﻿","")
+        end return data
+    else return value
+    end
+end
 
 local function getType(typeName,generics,typeData)
     if typeName=="function" then
@@ -139,7 +156,7 @@ for name,v in pairs(JSONDecode(readfile("./globals.json"))) do
             for k,arg in pairs(v.Args) do
                 if k>1 then str=str.."," end
                 str = str..arg.name
-                local type = arg.dType or getType(arg.type,arg.generics,arg.typeData)
+                local type = getValue(arg.dType) or getType(arg.type,arg.generics,arg.typeData)
                 data = data.."---@param "..arg.name.." "..type
                 if v.Description then
                     if v.Description[descriptionLang] then
@@ -151,7 +168,7 @@ for name,v in pairs(JSONDecode(readfile("./globals.json"))) do
             end str = str..") end"
         end if v.Returns then
             for _,ret in pairs(v.Returns) do
-                local type = ret.dType or getType(ret.type,ret.generics,ret.typeData)
+                local type = getValue(ret.dType) or getType(ret.type,ret.generics,ret.typeData)
                 data = data.."---@return "..type.." "..ret.name
                 if v.Description then
                     if v.Description[descriptionLang] then
@@ -163,7 +180,7 @@ for name,v in pairs(JSONDecode(readfile("./globals.json"))) do
             end
         end if v.Overload then
             for _,overload in pairs(v.Overload) do
-                data = "---@overload "..(overload.dType or getType("function",nil,overload)).."\n"..data
+                data = "---@overload "..(getValue(overload.dType) or getType("function",nil,overload)).."\n"..data
             end
         end data = (permissions or "")..data
         if v.Description then
@@ -236,7 +253,7 @@ for _,fname in pairs(listfiles(DocumentationClassesPath)) do
                     headers["---@diagnostic disable: missing-return"] = true
                     for k,v in pairs(member.Args) do
                         if k>1 then inFunData = inFunData.."," returns=returns.."\n" end
-                        local type = v.dType or getType(v.type,v.generics,v.typeData)
+                        local type = getValue(v.dType) or getType(v.type,v.generics,v.typeData)
                         inFunData = inFunData..v.name..": "..type
                         returns = returns.."---@return "..type.." "..v.name
                         if v.description then
@@ -274,11 +291,11 @@ for _,fname in pairs(listfiles(DocumentationClassesPath)) do
                                 name="self"
                             })
                         end
-                        argsData = argsData.."---@overload "..(overload.dType or getType("function",nil,overload)).."\n"
+                        argsData = argsData.."---@overload "..(getValue(overload.dType) or getType("function",nil,overload)).."\n"
                     end
                 end  for _,arg in pairs(member.Args or {}) do
                     table.insert(argNames,arg.name)
-                    local argData = "---@param "..arg.name.." "..(arg.dType or getType(arg.type,arg.generics,arg.typeData))
+                    local argData = "---@param "..arg.name.." "..(getValue(arg.dType) or getType(arg.type,arg.generics,arg.typeData))
                     if arg.description then
                         if arg.description[descriptionLang] then
                             argData = argData.." #"..arg.description[descriptionLang]
@@ -288,7 +305,7 @@ for _,fname in pairs(listfiles(DocumentationClassesPath)) do
                     end argsData = argsData..argData.."\n"
                 end if member.Returns then
                     for _,ret in pairs(member.Returns) do
-                        local argData = "---@return "..(ret.dType or getType(ret.type,ret.generics,ret.typeData))
+                        local argData = "---@return "..(getValue(ret.dType) or getType(ret.type,ret.generics,ret.typeData))
                             .." "..ret.name
                         if ret.description then
                             if ret.description[descriptionLang] then
@@ -312,7 +329,8 @@ for _,fname in pairs(listfiles(DocumentationClassesPath)) do
                 if not type or member.memberType~="Property" then
                     type = "unknown"
                     warn("Class "..className.." has unknown member '"..name.."'")
-                else type = member.dType or getType(type,member.valueGenerics,member.typeData)
+                    table.insert(problems,"? Class "..className.." has unknown member '"..name.."'")
+                else type = getValue(member.dType) or getType(type,member.valueGenerics,member.typeData)
                 end local memberData = "---@field "..name.." "..type.."#"
                 if member.Description then
                     if member.Description[descriptionLang] then
@@ -330,4 +348,12 @@ for _,fname in pairs(listfiles(DocumentationClassesPath)) do
     end if headersData~="" then headersData = headersData.."\n" end
     writefile(string.gsub(outClassesFolder..fname,".json",".d.lua"),headersData..data.."\n"..data2)
     ::continue::
+end
+
+print("\n\n")
+if problems[1] then
+    print("PROBLEMS DETECTED:")
+    for _,v in problems do
+        print("  -"..v)
+    end
 end
