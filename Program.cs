@@ -33,6 +33,7 @@ static class Program
         UserData.RegisterType<LuaProgramSync>();
         UserData.RegisterType<JoinedGameData>();
         UserData.RegisterType<LuaPromiseReturn>();
+        UserData.RegisterType<LuaHTTP>();
         UserData.RegisterType(typeof(UDim_Creator));
         UserData.RegisterType(typeof(UDim2_Creator));
         UserData.RegisterType(typeof(PixelsSize_Creator));

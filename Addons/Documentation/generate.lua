@@ -88,25 +88,50 @@ local permissionsTextLangs = {
     ru="Требуются разрешения: ",
     en="Need permission(s): "
 }
-local permissionsText = permissionsTextLangs[descriptionLang] or 
+local permissionsText = permissionsTextLangs[descriptionLang] or
                         permissionsTextLangs[defaultDescriptionLang]
 
-local function getPermissionsText(permissions)
-    if not permissions then return end
-    local perms = {}
-    for _,v in pairs(permissions) do
-        if not ignorePermissions[v] then
-            table.insert(perms,v)
+
+local userPermissionsTextLangs = {
+    ru="Требуются разрешения пользователя: ",
+    en="Need user permission(s): "
+}
+local userPermissionsText = userPermissionsTextLangs[descriptionLang] or
+                        userPermissionsTextLangs[defaultDescriptionLang]
+
+local function getPermissionsText(permissions,userPermissions,isOneLine)
+    local result = ""
+    if permissions then
+        local perms = {}
+        for _,v in pairs(permissions) do
+            if not ignorePermissions[v] then
+                table.insert(perms,v)
+            end
+        end local data = "**["..permissionsText..table.concat(perms,"; ").."]** "
+        if isOneLine then
+            result = data
+        else result = "--* "..data.."\n"
         end
-    end if perms and #perms>0 then
-        return "--* **["..permissionsText..table.concat(perms,"; ").."]**\n"
-    end
+    end if userPermissions then
+        local perms = {}
+        for _,v in pairs(userPermissions) do
+            if not ignorePermissions[v] then
+                table.insert(perms,v)
+            end
+        end local data = "**["..userPermissionsText..table.concat(perms,"; ").."]** "
+        if isOneLine then
+            result = result..data
+        else result = result.."--* "..data.."\n"
+        end
+    end if result~="" and isOneLine then
+        result = " | "..result
+    end return result
 end
 
 local globalD = "---@diagnostic disable: missing-return"
 for name,v in pairs(JSONDecode(readfile("./globals.json"))) do
     if globalD~="" then globalD = globalD.."\n\n" end
-    local permissions = getPermissionsText(v.Permissions)
+    local permissions = getPermissionsText(v.Permissions,v.UserPermissions,false)
     if v.type=="function" then
         local data = ""
         local str = "function "..name.."("
@@ -202,7 +227,7 @@ for _,fname in pairs(listfiles(DocumentationClassesPath)) do
     local data2 = "local "..classVarName.."={}"
     if v.Members then
         for name,member in pairs(v.Members) do
-            local permissions = getPermissionsText(member.Permissions)
+            local permissions = getPermissionsText(member.Permissions,member.UserPermissions,false)
             if member.memberType=="Event" then
                 local eventData = string.gsub(defaultEventData,"_event_name",classVarName.."."..name)
                 local inFunData = ""
@@ -295,9 +320,8 @@ for _,fname in pairs(listfiles(DocumentationClassesPath)) do
                     elseif member.Description[defaultDescriptionLang] then
                         memberData = memberData..member.Description[defaultDescriptionLang]
                     end
-                end if permissions then
-                    memberData=memberData.." "..string.gsub(string.gsub(permissions,"\n",""),"%-%-","",1)
-                end data = data.."\n"..memberData
+                end memberData=memberData..getPermissionsText(member.Permissions,member.UserPermissions,true)
+                data = data.."\n"..memberData
             end
         end
     end local headersData = ""

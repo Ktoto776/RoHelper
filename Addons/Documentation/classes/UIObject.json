@@ -47,6 +47,15 @@
                 "en":"Size of this UI object",
                 "ru":"Размер этого UI обьекта"
             }
+        },
+        "BackgroundColor":{
+            "memberType":"Property",
+            "valueType":"Color",
+            "isReadOnly":false,
+            "Description":{
+                "en":"Background color of this UI object",
+                "ru":"Цвет фона этого UI обьекта"
+            }
         }
     }
 }

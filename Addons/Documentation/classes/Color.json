@@ -1,0 +1,38 @@
+{
+    "ClassName":"Color",
+    "Members":{
+        "R":{
+            "memberType":"Property",
+            "valueType":"number",
+            "isReadOnly":true,
+            "Description":{
+                "en":"Red [0-255]",
+                "ru":"Красный [0-255]"
+            }
+        },"G":{
+            "memberType":"Property",
+            "valueType":"number",
+            "isReadOnly":true,
+            "Description":{
+                "en":"Green [0-255]",
+                "ru":"Зелёный [0-255]"
+            }
+        },"B":{
+            "memberType":"Property",
+            "valueType":"number",
+            "isReadOnly":true,
+            "Description":{
+                "en":"Blue [0-255]",
+                "ru":"Зелёный [0-255]"
+            }
+        },"Alpha":{
+            "memberType":"Property",
+            "valueType":"number",
+            "isReadOnly":true,
+            "Description":{
+                "en":"Alpha (Opacity) [0-255]",
+                "ru":"Альфа (Не прозрачность) [0-255]"
+            }
+        }
+    }
+}

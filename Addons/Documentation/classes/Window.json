@@ -155,6 +155,15 @@
                 "en":"The title of this window",
                 "ru":"Заголовок этого окна"
             }
+        },
+        "BackgroundColor":{
+            "memberType":"Property",
+            "valueType":"Color",
+            "isReadOnly":false,
+            "Description":{
+                "en":"Background color of this window",
+                "ru":"Цвет фона этого окна"
+            }
         }
     }
 }

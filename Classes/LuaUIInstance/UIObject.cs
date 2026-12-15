@@ -49,6 +49,18 @@ abstract class UIObject :UINode{
     private UDim2 _size = new(null,null);
     public UDim2 Position {get=>_position; set=>_position.CloneFrom(value);}
     public UDim2 Size {get=>_size; set=>_size.CloneFrom(value);}
+    private LuaColor? _backgroundColor = null;
+    public LuaColor BackgroundColor{
+        get{
+            if (_backgroundColor==null){
+                _backgroundColor=new(control.BackColor);
+            } return _backgroundColor;
+        }
+        set{
+            _backgroundColor = value;
+            control.BackColor = value.color;
+        }
+    }
     [MoonSharpHidden]
     public void refreshControlFields(){
         if (_parent!=null){

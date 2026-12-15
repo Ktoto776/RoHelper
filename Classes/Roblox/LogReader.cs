@@ -72,7 +72,7 @@ class LogEventArgs :EventArgs{
 }
 
 static class LogReader{
-    public static string LogsFolder = Path.Combine(AppData.AppDataPath,"Roblox","logs");
+    public static string LogsFolder = Path.Combine(AppData.Paths.AppDataPath,"Roblox","logs");
     public static string OldLogsFolder = Path.Combine(LogsFolder,"Old");
     public static int poolingDelay = 500;
     public static EventHandler<LogEventArgs>? logChanged;

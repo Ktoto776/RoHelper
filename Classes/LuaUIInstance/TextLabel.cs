@@ -12,6 +12,6 @@ class LuaTextLabel : UIObject{
         set=>Program.mainWindow.Invoke(new Action(()=>label.Text=value));
     }
     public LuaTextLabel(){
-        
+        // label.BackColor = Color.DarkBlue;
     }
 }

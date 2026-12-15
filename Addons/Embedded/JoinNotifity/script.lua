@@ -1,6 +1,6 @@
-﻿print(123)
-
--- if true then return end
+﻿-- From C# classes
+print(Color.new(1,1,1).ToString()) --> RoHelper.LuaColor
+print(Color.new(1,1,1).GetHashCode()) --> number
 
 local trayButton = script:getTrayMenuButton()
 local window = script:createWindow("")
@@ -9,21 +9,33 @@ if not window or not trayButton then error("PERMISSIONS ERROR") end
 
 local size = PixelsSize.fromScreenScale(0.5,0.5)
 window.MinimumSize = size
-
-window:Show()
+window.BackgroundColor = Color.new(math.random(),math.random(),math.random(),0.1)
 
 print(UI)
 local text = UI.CreateTextLabel()
-text.Text = "TEST"
+text.Text = "TEST-2"
 text.Parent = window
-text.Size = UDim2.fromScale(1,1)
+text.Position = UDim2.fromScale(0,0.5)
+text.Size = UDim2.fromScale(0.5,0.5)
+local text2 = UI.CreateTextLabel()
+text2.Text = "TEST-1"
+text2.Parent = window
+text2.Size = UDim2.fromScale(0.5,0.5)
+text2.BackgroundColor = Color.Transparent
+
+local textX = UI.CreateTextLabel()
+textX.Text = "TEST-X"
+textX.Parent = window
+textX.Position = UDim2.fromScale(0.5,0)
+textX.Size = UDim2.fromScale(0.5,0.25)
+textX.BackgroundColor = Color.new(math.random(),math.random(),math.random())
 
 print(1,tostring(os),1)
 
 trayButton.Clicked:Connect(function()
     print("Tray button click")
-    -- window:Show()
-    print(tostring(script.permissions:PermissionRequest("roblox.join_game")))
+    window:Show()
+    -- print(tostring(script.permissions:PermissionRequest("roblox.join_game")))
 end)
 
 -- while true do
@@ -55,6 +67,12 @@ Roblox.logReader.Joined:Connect(function()
     print("ServerAddress:",joined.ServerAddress)
     print("isTP:",joined.isTeleported)
 end)
+
+while not script.permissions:PermissionRequest("network") do
+    print("User is't granted network access. New try in 1 sec")
+    task.wait(1)
+end local HTTP = script:getHTTPService()
+print(HTTP)
 
 -- Roblox.logReader.SuccessLeftEvent:Connect(function()
 --     print("Why you leave from this server?")

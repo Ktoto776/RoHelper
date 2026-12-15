@@ -30,7 +30,7 @@
         },"joinToServer":{
             "memberType":"Method",
             "isWithSelf":true,
-            "Permissions":["roblox.join_game"],
+            "UserPermissions":["roblox.join_game"],
             "Overload":[
                 {
                     "dType":"fun(self:Roblox,placeId:string,jobId:string)",

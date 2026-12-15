@@ -8,5 +8,7 @@
     "allowOncePermission":"Allow once",
     "allowPermission":"Allow",
     "userPermissionName.roblox.join_game":"Join to game",
-    "userPermissionDescription.roblox.join_game":"This allows the script to connect Roblox to a game, or even to a specific server."
+    "userPermissionDescription.roblox.join_game":"This allows the script to connect Roblox to a game, or even to a specific server.",
+    "userPermissionName.network":"Internet access",
+    "userPermissionDescription.network":"This allows the script to use and send information to third-party services on the internet."
 }

@@ -27,6 +27,13 @@
             "ru":"Класс создания элементов UI",
             "en":"Class for creating a UI elements"
         }
+    },"Color":{
+        "type":"Class",
+        "ClassName":"ColorCreator",
+        "Description":{
+            "ru":"Класс создания своего цвета",
+            "en":"Class for creating color"
+        }
     },"UDim2":{
         "type":"Class",
         "ClassName":"UDim2Creator",

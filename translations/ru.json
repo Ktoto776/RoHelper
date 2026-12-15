@@ -8,5 +8,7 @@
     "allowOncePermission":"Да, на 1 раз",
     "allowPermission":"Разрешить",
     "userPermissionName.roblox.join_game":"Подключение к игре",
-    "userPermissionDescription.roblox.join_game":"Это позволяет скрипту подключить роблокс к игре или даже к определённому серверу"
+    "userPermissionDescription.roblox.join_game":"Это позволяет скрипту подключить роблокс к игре или даже к определённому серверу",
+    "userPermissionName.network":"Доступ в Интернет",
+    "userPermissionDescription.network":"Это позволяет скрипту использовать сторонние интернет-сервисы и передавать им информацию."
 }

@@ -1,8 +1,4 @@
-﻿using System.Data.Common;
-using System.Reflection;
-using System.Runtime.InteropServices.JavaScript;
-using System.Text.Json;
-using System.Windows.Forms.VisualStyles;
+﻿using System.Text.Json;
 using MoonSharp.Interpreter;
 
 namespace RoHelper;
@@ -21,6 +17,9 @@ class Addon{
         set{theAddonName=value; if (theAddonDisplayName=="") setDisplayName(value); loadedCheck(); 
             luaScript.scriptName=value;}
     }
+    public string addonID{
+        get=>addonName+"("+Author+")";
+    }
     private string theAddonDisplayName = "";
     public string addonDisplayName{
         get{
@@ -28,6 +27,7 @@ class Addon{
             else return theAddonDisplayName;
         } set{theAddonDisplayName = value; setDisplayName(value);}
     }
+    public string Author = "unknown";
     private void setDisplayName(string dName){
         SettingsButton.Text = dName;
         settingsPanel.Name = dName;
@@ -35,11 +35,11 @@ class Addon{
     public static Dictionary<string,Addon> loadedAddons = new();
     private void loadedCheck(){
         isLoadedPrivate = theAddonName!="";
-        if (isLoadedPrivate) if(loadedAddons.TryGetValue(addonName,out var addon)){
+        if (isLoadedPrivate) if(loadedAddons.TryGetValue(addonID,out var addon)){
             if (addon.versionBuild<versionBuild){
-                loadedAddons[addonName] = this;
+                loadedAddons[addonID] = this;
             }
-        }else loadedAddons[addonName] = this;
+        }else loadedAddons[addonID] = this;
     }
     public void initAddonMethods(){
         luaScript.luaScript.Globals["Roblox"] = new LuaProgramSync(luaScript.scriptMethods);
@@ -85,6 +85,7 @@ class Addon{
         if (isEmbedded) Name = "_"+Name+"_";
         else Name = Name.Replace("_","__");
         addonName = Name;
+        Author = info.Author;
         if (info.DisplayName!=null){
             Program.translator.bindToTranslator(()=>{
                 var langCode = Program.translator.langCode;
@@ -209,6 +210,7 @@ static class JSONTypeGetter{
 class AddonJsonInfo{
     public string Name {get;set;} = "";
     public Dictionary<string,string>? DisplayName {get;set;}
+    public string Author {get;set;} = "unknown";
     public string? versionName {get;set;}
     public int versionBuild {get;set;} = 0;
     public Dictionary<string,AddonSettingsGroupJsonInfo>? Settings {get;set;}

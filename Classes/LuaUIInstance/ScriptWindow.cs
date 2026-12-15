@@ -73,6 +73,25 @@ class ScriptWindow :UINode
     private ScriptWindowForm form;
     [MoonSharpHidden]
     public override Control control{get=>form;}
+    private LuaColor? _backgroundColor = null;
+    public LuaColor BackgroundColor{
+        get{
+            if (_backgroundColor==null){
+                _backgroundColor=new(control.BackColor);
+            } return _backgroundColor;
+        }
+        set{
+            _backgroundColor = value;
+            var color = value.color;
+            // Windows throws exception when set with Alpha
+            // Pseudo alpha
+            if (value.Alpha!=255){
+                var colM = value.Alpha/255.0;
+                color = Color.FromArgb(255,(int)(colM*color.R),(int)(colM*color.G),
+                    (int)(colM*color.B));
+            } control.BackColor = color;
+        }
+    }
     public LuaScript.LuaEvent VisibleChanged;
     public bool isVisible{
         get=>form.Visible;

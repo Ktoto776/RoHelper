@@ -52,6 +52,30 @@
                 "en":"Script display name",
                 "ru":"Отображаемое имя скрипта"
             }
+        },"Name":{
+            "memberType":"Property",
+            "isReadOnly":true,
+            "valueType":"string",
+            "Description":{
+                "en":"Script name",
+                "ru":"Имя скрипта"
+            }
+        },"Id":{
+            "memberType":"Property",
+            "isReadOnly":true,
+            "valueType":"string",
+            "Description":{
+                "en":"Script ID",
+                "ru":"ID скрипта"
+            }
+        },"Author":{
+            "memberType":"Property",
+            "isReadOnly":true,
+            "valueType":"string",
+            "Description":{
+                "en":"Author of script (if unknown =\"unknown\")",
+                "ru":"Автор скрипта (если неизвестен =\"unknown\")"
+            }
         },"getTrayMenuButton":{
             "memberType":"Method",
             "isWithSelf":true,
@@ -96,6 +120,24 @@
             ],"Description":{
                 "en":"Returns window",
                 "ru":"Возвращает окно"
+            }
+        },"getHTTPService":{
+            "memberType":"Method",
+            "isWithSelf":true,
+            "UserPermissions":["network"],
+            "Args":[],
+            "Returns":[
+                {
+                    "name":"window",
+                    "type":"HTTP",
+                    "description":{
+                        "en":"HTTP service",
+                        "ru":"HTTP сервис"
+                    }
+                }
+            ],"Description":{
+                "en":"Returns HTTP service, throws error if userpermission isn't granted",
+                "ru":"Возвращает HTTP сервис, выкидывает ошибку если разрешение не выдано"
             }
         }
     }

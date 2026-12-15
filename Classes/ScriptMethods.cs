@@ -11,6 +11,21 @@ class ScriptMethods{
     public LuaTrayMenu? luaTrayMenu;
     private HashSet<ScriptWindow> scriptWindows =new();
     private Addon? addon;
+    public string Name{
+        get=>script.scriptName;
+    }
+    public string Id{
+        get{
+            if (addon!=null) return addon.addonID;
+            else return script.scriptName+"(unknown)";
+        }
+    }
+    public string Author{
+        get{
+            if (addon!=null) return addon.Author;
+            else return "unknown";
+        }
+    }
     public string DisplayName{
         get{
             if (addon!=null) return addon.addonDisplayName;
@@ -45,6 +60,14 @@ class ScriptMethods{
             scriptWindows.Remove(scriptWindow);
         scriptWindows.Add(scriptWindow);
         return scriptWindow;
+    }
+    private LuaHTTP? _http;
+    public DynValue getHTTPService(){
+        if (permissions!=null&permissions!.isUserPermissionGranted("network")){
+            if (_http==null) _http = new LuaHTTP(script);
+            return DynValue.FromObject(script.luaScript,_http);
+        } return DynValue.FromObject(script.luaScript,
+            new CSharpLuaError("Error to destroy window. Window is already destroyed."));
     }
     public ScriptMethods(LuaScript script){
         this.script = script;

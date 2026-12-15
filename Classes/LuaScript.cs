@@ -242,6 +242,7 @@ class LuaScript
         luaScript.Globals["PixelsSize"] = PixelsSize_Creator.obj;
         luaScript.Globals["UDim2"] = UDim2_Creator.obj;
         luaScript.Globals["UI"] = UIInstanceCreator.obj;
+        luaScript.Globals["Color"] = LuaColor_Creator.obj;
     }
     [MoonSharpUserData]
     public class LuaEvent{
@@ -334,6 +335,9 @@ class LuaScript
         [typeof(UIInstanceCreator)]="UIInstanceCreator",
         [typeof(LuaTextLabel)]="TextLabel",
         [typeof(UINode)]="UINode",
+        [typeof(LuaColor)]="Color",
+        [typeof(LuaColor_Creator)]="ColorCreator",
+        [typeof(LuaHTTP)]="HTTP",
     }; public static string GetLuaClassName(Type t){
         if (typesNameInLua.TryGetValue(t,out var typeName)) return typeName;
         return "unknown";

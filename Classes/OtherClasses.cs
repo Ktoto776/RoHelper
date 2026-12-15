@@ -139,6 +139,33 @@ public static class PixelsSize_Creator{
 }
 
 [MoonSharpUserData]
+public class LuaColor{
+    [MoonSharpHidden]
+    public Color color = new();
+    public byte R{ get=>color.R; }
+    public byte G{ get=>color.G; }
+    public byte B{ get=>color.B; }
+    public byte Alpha{ get=>color.A; }
+    public LuaColor(Color color){ //[[0-255]]
+        this.color = color;
+        
+    }
+} [MoonSharpUserData]
+public static class LuaColor_Creator{
+    [MoonSharpHidden]
+    public static DynValue obj = UserData.CreateStatic(typeof(LuaColor_Creator));
+    public static LuaColor _new(double r =0, double g =0, double b = 0, double alpha = 1){ //[[0-1]]
+        return fromRGB((int)(r*255),(int)(g*255),(int)(b*255),(int)(alpha*255));
+    }
+    public static LuaColor fromRGB(int r =0, int g =0, int b = 0, int alpha = 255){ //[[0-255]]
+        var color = Color.FromArgb( Math.Clamp(alpha,0,255), Math.Clamp(r,0,255),
+                                    Math.Clamp(g,0,255), Math.Clamp(b,0,255) );
+        return new(color);
+    }
+    public static LuaColor Transparent {get;} = new(Color.Transparent);
+}
+
+[MoonSharpUserData]
 public class CSharpLuaError{
     public string description;
     public CSharpLuaError(string errorDescription =""){

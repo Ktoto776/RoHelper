@@ -1,5 +1,6 @@
 {
     "Name":"Example",
+    "Author":"Author",
     "DisplayName":{
         "ru":"Это дополнительно, кста",
         "en":"This optional!!"
@@ -17,8 +18,8 @@
         "read_logs.teleport_events"
     ],
     "UserPermissions":[
-        "keyboard.fullRead",
-        "keyboard.fullWrite"
+        "roblox.join_game",
+        "network"
     ],
     "Settings":{
         "groupName (Settings - optional)":{

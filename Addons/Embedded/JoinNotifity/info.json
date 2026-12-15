@@ -1,5 +1,6 @@
 ﻿{
     "Name":"JoinNotify",
+    "Author":"Ktoto776",
     "DisplayName":{
         "ru":"Уведомление при заходе",
         "en":"When join notification"
@@ -11,7 +12,8 @@
         "read_logs.all"
     ],
     "UserPermissions":[
-        "roblox.join_game"
+        "roblox.join_game",
+        "network"
     ],
     "versionBuild":1,
     "Settings":{

@@ -1,0 +1,103 @@
+{
+    "ClassName":"ColorCreator",
+    "Members":{
+        "new":{
+            "memberType":"Method",
+            "isWithSelf":false,
+            "Args":[
+                {
+                    "name":"R",
+                    "type":"number",
+                    "description":{
+                        "en":"Red [0-1]",
+                        "ru":"Красный в диапазоне [0-1]"
+                    }
+                },{
+                    "name":"G",
+                    "type":"number",
+                    "description":{
+                        "en":"Green [0-1]",
+                        "ru":"Зелёный в диапазоне [0-1]"
+                    }
+                },{
+                    "name":"B",
+                    "type":"number",
+                    "description":{
+                        "en":"Blue [0-1]",
+                        "ru":"Синий в диапазоне [0-1]"
+                    }
+                },{
+                    "name":"Alpha",
+                    "type":"number?",
+                    "description":{
+                        "en":"Alpha (Opacity) [0-1] (default = 1)",
+                        "ru":"Альфа (Не прозрачность) [0-1] (по умолчанию = 1)"
+                    }
+                }
+            ],
+            "Returns":[
+                {
+                    "name":"color",
+                    "type":"Color"
+                }
+            ],
+            "Description":{
+                "en":"Creates color",
+                "ru":"Создаёт цвет"
+            }
+        },
+        "fromRGB":{
+            "memberType":"Method",
+            "isWithSelf":false,
+            "Args":[
+                {
+                    "name":"R",
+                    "type":"number",
+                    "description":{
+                        "en":"Red [0-255]",
+                        "ru":"Красный в диапазоне [0-255]"
+                    }
+                },{
+                    "name":"G",
+                    "type":"number",
+                    "description":{
+                        "en":"Green [0-255]",
+                        "ru":"Зелёный в диапазоне [0-255]"
+                    }
+                },{
+                    "name":"B",
+                    "type":"number",
+                    "description":{
+                        "en":"Blue [0-255]",
+                        "ru":"Синий в диапазоне [0-255]"
+                    }
+                },{
+                    "name":"Alpha",
+                    "type":"number?",
+                    "description":{
+                        "en":"Alpha (Opacity) [0-255] (default = 255)",
+                        "ru":"Альфа (Не прозрачность) [0-255] (по умолчанию = 255)"
+                    }
+                }
+            ],
+            "Returns":[
+                {
+                    "name":"color",
+                    "type":"Color"
+                }
+            ],
+            "Description":{
+                "en":"Creates color from RGB (+ Alpha)",
+                "ru":"Создаёт цвет по RGB (+ Прозрачность)"
+            }
+        },"Transparent":{
+            "memberType":"Property",
+            "valueType":"Color",
+            "isReadOnly":true,
+            "Description":{
+                "en":"Completely transparent color",
+                "ru":"Полностью прозрачный цвет"
+            }
+        }
+    }
+}

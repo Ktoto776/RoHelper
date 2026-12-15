@@ -1,5 +1,6 @@
 ﻿{
     "Name":"RejoinTrayButton",
+    "Author":"Ktoto776",
     "DisplayName":{
         "ru":"Перезайти через кнопку в трее",
         "en":"Rejoin from tray button"
