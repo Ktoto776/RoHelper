@@ -1,24 +1,24 @@
----@diagnostic disable: missing-return
 ---@diagnostic disable: inject-field
+---@diagnostic disable: missing-return
 
 ---@class Script
----@field Id string#ID скрипта
----@field settings {[string]:{[string]:Setting}}#Таблица настроек, где 1 слой - группы, а второй уже сами настройки
 ---@field permissions Permissions#Разрешения скрипта
----@field Name string#Имя скрипта
----@field DisplayName string#Отображаемое имя скрипта
 ---@field Author string#Автор скрипта (если неизвестен ="unknown")
+---@field DisplayName string#Отображаемое имя скрипта
+---@field settings {[string]:{[string]:Setting}}#Таблица настроек, где 1 слой - группы, а второй уже сами настройки
+---@field Id string#ID скрипта
+---@field Name string#Имя скрипта
 local Script={}
-
---[[Возвращает HTTP сервис, выкидывает ошибку если разрешение не выдано]]
---* **[Требуются разрешения пользователя: network]** 
----@return HTTP window #HTTP сервис
-function Script:getHTTPService()end
 
 --[[Возвращает кнопку в трее]]
 --* **[Требуются разрешения: ]** 
 ---@return TrayButton? trayButton #Кнопка в меню трея, если разрешение не выдано => вернёт nil
 function Script:getTrayMenuButton()end
+
+--[[Возвращает HTTP сервис, выкидывает ошибку если разрешение не выдано]]
+--* **[Требуются разрешения пользователя: network]** 
+---@return HTTP window #HTTP сервис
+function Script:getHTTPService()end
 
 
 ---@diagnostic disable-next-line: undefined-doc-name

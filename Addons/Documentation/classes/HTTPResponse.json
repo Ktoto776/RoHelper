@@ -1,0 +1,55 @@
+{
+    "ClassName":"HTTPResponse",
+    "Members":{
+        "Content":{
+            "memberType":"Property",
+            "valueType":"string",
+            "isReadOnly":true,
+            "Description":{
+                "en":"Content obtained from this request",
+                "ru":"Контент, полученный в результате этого запроса"
+            }
+        },"isOk":{
+            "memberType":"Property",
+            "valueType":"boolean",
+            "isReadOnly":true,
+            "Description":{
+                "en":"Was the request successful",
+                "ru":"Был ли запрос успешен"
+            }
+        },"statusCode":{
+            "memberType":"Property",
+            "valueType":"number",
+            "isReadOnly":true,
+            "Description":{
+                "en":"Request status code",
+                "ru":"Статус код запроса"
+            }
+        },"statusName":{
+            "memberType":"Property",
+            "valueType":"string",
+            "isReadOnly":true,
+            "Description":{
+                "en":"Status name by its code",
+                "ru":"Имя статуса по его коду"
+            }
+        },"ReasonPhrase":{
+            "memberType":"Property",
+            "valueType":"string?",
+            "isReadOnly":true,
+            "Description":{
+                "en":"Code name from the server",
+                "ru":"Имя кода с сервера"
+            }
+        },"Headers":{
+            "memberType":"Property",
+            "valueType":"table?",
+            "dType":"@httpResponseHeader",
+            "isReadOnly":true,
+            "Description":{
+                "en":"Answer headers",
+                "ru":"Заголовки ответа"
+            }
+        }
+    }
+}

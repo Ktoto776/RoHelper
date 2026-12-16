@@ -1,4 +1,4 @@
-﻿local rawsetmetatable,rawgetmetatable,os,debug = setmetatable,getmetatable,os,debug
+﻿local rawsetmetatable,rawgetmetatable,os,rawset,rawget = setmetatable,getmetatable,os,rawset,rawget
 local changeEnvironment = _changeEnvironment
 local newENV = {}
 local oldENV = {
@@ -61,14 +61,14 @@ local classIndex = {
 }
 local metatablesBlocked = {}
 local parseCSharpClass
-local function parseReturnInputs(level,...)
+local function parseReturnOutputs(level,...)
     local tab = table.pack(...)
     local res = {}
     for _,v in ipairs(tab) do
         local className = oldENV.getClassTypeName(v)
         if className=="PromiseReturn" then
             local tab = v.Connect(scriptClass)
-            for _,vv in ipairs(parseReturnInputs(level+1,tab and table.unpack(tab)
+            for _,vv in ipairs(parseReturnOutputs(level+1,tab and table.unpack(tab)
                 or coroutine.yield(scriptClass)
             )) do
                 table.insert(res,vv)
@@ -121,28 +121,29 @@ end function parseCSharpClass(class,self)
         metatablesBlocked[obj] = true
         return obj
     elseif typ=="table" then
-        local mt = rawgetmetatable(class) or {}
-        mt.__pairs = function(t)
-            return function(t,i)
-                local k,v = next(t,i)
-                return k,parseCSharpClass(v)
-            end,t,nil
-        end 
-        local oldNI = mt.__newindex
-        mt.__newindex=function(t,k,v)
-            v = parseCSharpClass(v)
-            if oldNI then oldNI(t,k,v) else rawset(t,k,v) end
-        end for k,v in pairs(class) do class[k] = rawset(class,k,parseCSharpClass(v)) end
-        rawsetmetatable(class,mt)
+        -- local mt = rawgetmetatable(class) or {}
+        -- mt.__pairs = function(t)
+        --     return function(t,i)
+        --         local k,v = next(t,i)
+        --         return k,parseCSharpClass(v)
+        --     end,t,nil
+        -- end
+        -- local oldNI = mt.__newindex
+        -- mt.__newindex=function(t,k,v)
+        --     v = parseCSharpClass(v)
+        --     if oldNI then oldNI(t,k,v) else rawset(t,k,v) end
+        -- end 
+        for k,v in pairs(class) do rawset(class,k,parseCSharpClass(v)) end
+        -- rawsetmetatable(class,mt)
         parsedClassesCS[class] = class
-        metatablesBlocked[class] = true
+        -- metatablesBlocked[class] = true
         return class
     elseif typ=="function" then
         local parsed = parsedClassesCS[self]
         return function(mbSelf,...)
             if mbSelf==self or mbSelf==parsed then
-                return table.unpack(parseReturnInputs(2,class(...)))
-            else return table.unpack(parseReturnInputs(2,class(mbSelf,...)))
+                return table.unpack(parseReturnOutputs(2,class(...)))
+            else return table.unpack(parseReturnOutputs(2,class(mbSelf,...)))
             end
         end
     else return class
@@ -165,4 +166,9 @@ end changeEnvironment("setmetatable",function(tab,...)
     checkBlockedMT(tab) return rawsetmetatable(tab,...)
 end) changeEnvironment("getmetatable",function(tab)
     checkBlockedMT(tab) return rawgetmetatable(tab)
+end) -- rawset/rawget
+changeEnvironment("rawset",function(tab,...)
+    checkBlockedMT(tab) return rawset(tab,...)
+end) changeEnvironment("rawget",function(tab,index)
+    checkBlockedMT(tab) return rawget(tab,index)
 end)

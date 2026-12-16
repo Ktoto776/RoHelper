@@ -42,7 +42,20 @@ class LuaHTTP{
         response.ContinueWith((res)=>{
             try{
                 var Response = res.Result;
-                ret.Return([new LuaHttpResponse(Response)]);
+                ret.Return([new LuaHttpResponse(Response,script.luaScript)]);
+            }catch(AggregateException e){
+                ret.Return([LuaHttpResponse.createFromException(e)]);
+            }finally {res.Dispose();}
+        }); return ret;
+    }
+    public LuaPromiseReturn PostAsync(string uri,string content,Table? Headers,double? timeout){
+        StringContent httpContent = new(content);
+        var response = Request(HttpMethod.Post,uri,Headers,httpContent,timeout);
+        LuaPromiseReturn ret = new();
+        response.ContinueWith((res)=>{
+            try{
+                var Response = res.Result;
+                ret.Return([new LuaHttpResponse(Response,script.luaScript)]);
             }catch(AggregateException e){
                 ret.Return([LuaHttpResponse.createFromException(e)]);
             }finally {res.Dispose();}
@@ -61,18 +74,27 @@ public class LuaHttpResponse{
     public int statusCode = -1;
     public string statusName = "UNKNOWN";
     public string? ReasonPhrase;
-    public LuaHttpResponse(HttpResponseMessage? message){
+    public Table? Headers;
+    public LuaHttpResponse(HttpResponseMessage? message, Script? script){
         if (message==null) return;
         isOk = message.IsSuccessStatusCode;
         statusCode = (int)message.StatusCode;
         statusName = message.StatusCode.ToString();
         Content = message.Content.ReadAsStringAsync().Result;
         ReasonPhrase = message.ReasonPhrase;
-        message.Dispose();
+        if (script!=null){
+            Headers = new Table(script);
+            foreach (var header in message.Headers)
+                Headers[header.Key] = string.Join(", ", header.Value);
+            if (message.Content != null){
+                foreach (var header in message.Content.Headers)
+                    Headers[header.Key] = string.Join(", ", header.Value);
+            }
+        } message.Dispose();
     }
     [MoonSharpHidden]
     public static LuaHttpResponse createWithError(string statusName="UNKNOWN"){
-        LuaHttpResponse resp = new(null);
+        LuaHttpResponse resp = new(null,null);
         resp.statusName = statusName;
         return resp;
     }

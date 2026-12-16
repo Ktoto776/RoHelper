@@ -72,7 +72,24 @@ while not script.permissions:PermissionRequest("network") do
     print("User is't granted network access. New try in 1 sec")
     task.wait(1)
 end local HTTP = script:getHTTPService()
-print(HTTP.Fetch("https://google.com/lololoo"))
+-- print(HTTP:Fetch("https://google.com/lololoo"))
+
+print("Request")
+local res = HTTP:PostAsync("https://httpbin.org/delay/1","lol",{
+    -- ["Content-Type"]=""
+})
+
+print("Content:",res.Content)
+print("StatusCode:",res.statusCode)
+print("ReasonPhrase:",res.ReasonPhrase)
+print("statusName:",res.statusName)
+print("isOk:",res.isOk)
+if res.Headers then
+    print("\n   HEADERS:")
+    for k,v in pairs(res.Headers) do
+        print("   ",k..":",v)
+    end
+end
 
 -- Roblox.logReader.SuccessLeftEvent:Connect(function()
 --     print("Why you leave from this server?")

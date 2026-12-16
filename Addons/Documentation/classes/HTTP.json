@@ -41,11 +41,67 @@
                     }
                 },{
                     "name":"Headers",
-                    "type":"table",
+                    "type":"table?",
                     "dType":"@httpHeader",
                     "description":{
                         "en":"Headers for this request",
                         "ru":"Заголовки для этого запроса"
+                    }
+                },{
+                    "name":"Timeout",
+                    "type":"number?",
+                    "description":{
+                        "en":"The time after which the request will be canceled(seconds)",
+                        "ru":"Время, через которое произойдёт отмена запроса(секунды)"
+                    }
+                }
+            ],
+            "Returns":[
+                {
+                    "name":"response",
+                    "type":"HTTPResponse",
+                    "description":{
+                        "en":"Response",
+                        "ru":"Ответ"
+                    }
+                }
+            ],
+            "Description":{
+                "en":"Sends a GET request to the server",
+                "ru":"Отправляет GET-запрос на сервер"
+            }
+        },"PostAsync":{
+            "memberType":"Method",
+            "isWithSelf":true,
+            "Args":[
+                {
+                    "name":"URL",
+                    "type":"string",
+                    "description":{
+                        "en":"The URL to which the request should be made",
+                        "ru":"URL-адрес, по которому должен быть выполнен запрос"
+                    }
+                },{
+                    "name":"Content",
+                    "type":"string",
+                    "description":{
+                        "en":"Data that will be sent in an HTTP POST request",
+                        "ru":"Данные, которые отправятся в http post запросе"
+                    }
+                },{
+                    "name":"Headers",
+                    "type":"table?",
+                    "dType":"@httpHeader",
+                    "description":{
+                        "en":"Headers for this request",
+                        "ru":"Заголовки для этого запроса"
+                    }
+                },{
+                    "name":"Timeout",
+                    "type":"number?",
+                    "description":{
+                        "en":"The time after which the request will be canceled(seconds)",
+                        "ru":"Время, через которое произойдёт отмена запроса(секунды)"
                     }
                 }
             ],

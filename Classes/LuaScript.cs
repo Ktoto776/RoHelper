@@ -338,6 +338,7 @@ class LuaScript
         [typeof(LuaColor)]="Color",
         [typeof(LuaColor_Creator)]="ColorCreator",
         [typeof(LuaHTTP)]="HTTP",
+        [typeof(LuaHttpResponse)]="HTTPResponse",
     }; public static string GetLuaClassName(Type t){
         if (typesNameInLua.TryGetValue(t,out var typeName)) return typeName;
         return "unknown";
