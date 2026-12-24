@@ -22,11 +22,16 @@ class LuaHTTP{
     }
     private Task<HttpResponseMessage> Request(HttpMethod requestMethod,string uri,Table? Headers,HttpContent? content,
         double? timeout){
-        var request = new HttpRequestMessage(requestMethod,uri);
+        if (!Uri.TryCreate(uri, UriKind.Absolute, out var parsedUri)){
+            return Task.FromException<HttpResponseMessage>(
+                new UriFormatException($"Invalid URI: '{uri}'"));
+        }
+        var request = new HttpRequestMessage(requestMethod,parsedUri);
         request.Content = content;
         if (Headers!=null){
             foreach (var v in Headers.Pairs){
                 if (v.Key.Type==DataType.String&v.Value.Type==DataType.String){
+                    if (v.Key.String=="Content-Type") continue;
                     if (!request.Headers.TryAddWithoutValidation(v.Key.String, v.Value.String)){
                         if (content!=null) 
                             content.Headers.TryAddWithoutValidation(v.Key.String, v.Value.String);
@@ -36,30 +41,54 @@ class LuaHTTP{
         } var cts = new CancellationTokenSource(TimeSpan.FromSeconds(timeout??DefaultTimeout));
         return httpClient.SendAsync(request,cts.Token);
     }
-    public LuaPromiseReturn GetAsync(string uri,Table? Headers,double? timeout){
-        var response = Request(HttpMethod.Get,uri,Headers,null,timeout);
+    private LuaPromiseReturn continueWithResponse(Task<HttpResponseMessage> response){
         LuaPromiseReturn ret = new();
         response.ContinueWith((res)=>{
             try{
                 var Response = res.Result;
                 ret.Return([new LuaHttpResponse(Response,script.luaScript)]);
             }catch(AggregateException e){
-                ret.Return([LuaHttpResponse.createFromException(e)]);
+                if (e.InnerException is UriFormatException ex)
+                    ret.Return([new CSharpLuaError(ex.Message)]);
+                else ret.Return([LuaHttpResponse.createFromException(e)]);
             }finally {res.Dispose();}
         }); return ret;
     }
-    public LuaPromiseReturn PostAsync(string uri,string content,Table? Headers,double? timeout){
-        StringContent httpContent = new(content);
+    public LuaPromiseReturn GetAsync(string uri,Table? Headers,double? timeout){
+        var response = Request(HttpMethod.Get,uri,Headers,null,timeout);
+        return continueWithResponse(response);
+    }
+    public LuaPromiseReturn HeadAsync(string uri,Table? Headers,double? timeout){
+        var response = Request(HttpMethod.Head,uri,Headers,null,timeout);
+        return continueWithResponse(response);
+    }
+    private StringContent? createStringContent(string? content,Table? Headers){
+        if (content==null) return null;
+        if (Headers!=null){
+            var val = Headers.Get("Content-Type");
+            if (val.Type==DataType.String)
+                return new(content,null,val.String);
+        } return new(content);
+    }
+    public LuaPromiseReturn PostAsync(string uri,string? content,Table? Headers,double? timeout){
+        var httpContent =createStringContent(content,Headers);
         var response = Request(HttpMethod.Post,uri,Headers,httpContent,timeout);
-        LuaPromiseReturn ret = new();
-        response.ContinueWith((res)=>{
-            try{
-                var Response = res.Result;
-                ret.Return([new LuaHttpResponse(Response,script.luaScript)]);
-            }catch(AggregateException e){
-                ret.Return([LuaHttpResponse.createFromException(e)]);
-            }finally {res.Dispose();}
-        }); return ret;
+        return continueWithResponse(response);
+    }
+    public LuaPromiseReturn PutAsync(string uri,string? content,Table? Headers,double? timeout){
+        var httpContent =createStringContent(content,Headers);
+        var response = Request(HttpMethod.Put,uri,Headers,httpContent,timeout);
+        return continueWithResponse(response);
+    }
+    public LuaPromiseReturn PatchAsync(string uri,string? content,Table? Headers,double? timeout){
+        var httpContent =createStringContent(content,Headers);
+        var response = Request(HttpMethod.Patch,uri,Headers,httpContent,timeout);
+        return continueWithResponse(response);
+    }
+    public LuaPromiseReturn DeleteAsync(string uri,Table? Headers,string? content,double? timeout){
+        var httpContent =createStringContent(content,Headers);
+        var response = Request(HttpMethod.Patch,uri,Headers,httpContent,timeout);
+        return continueWithResponse(response);
     }
     public LuaHTTP(LuaScript script){
         this.script = script;

@@ -1,0 +1,49 @@
+{
+    "Name":"Rejoin on disconnect",
+    "Author":"Ktoto776",
+    "DisplayName":{
+        "ru":"Перезаход при дисконекте",
+        "en":"Rejoin on disconnect"
+    },
+    "versionName":"1.0",
+    "versionBuild":1,
+    "Permissions":[
+        "read_logs.join_event",
+        "roblox.joined_server",
+        "read_logs.left_event"
+    ],
+    "UserPermissions":[
+        "roblox.join_game"
+    ],
+    "Settings":{
+        "groupName (Settings - optional)":{
+            "groupDisplayName":{
+                "ru":"Дополнительно",
+                "en":"Optional"
+            },"settings":{
+                "SettingName":{
+                    "DisplayName":{
+                        "ru":"Это дополнительно, кста",
+                        "en":"This optional !!"
+                    },"type":"string",
+                    "defaultValue":"Default value, optional"
+                },"int":{
+                    "DisplayName":{
+                        "en":"optional name"
+                    },"type":"int",
+                    "defaultValue":1
+                },"float":{
+                    "DisplayName":{
+                        "en":"This is optional !!"
+                    },"type":"float",
+                    "defaultValue":1.1
+                },"double":{
+                    "DisplayName":{
+                        "en":"You can set - in type (for example '-int' for negative numbers support)"
+                    },"type":"double",
+                    "defaultValue":1.1
+                }
+            }
+        }
+    }
+}

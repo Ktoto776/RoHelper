@@ -6,6 +6,7 @@ using MoonSharp.Interpreter;
 
 static class Program
 {
+    public static int Build = 0;
     public static Translator translator = new Translator();
     public static MainTray mainTray = null!;
     public static MainWindow mainWindow = null!;
@@ -43,6 +44,7 @@ static class Program
         LuaProgramSync._initClass();
         LogReader.StartReader();
         loadEmbeddedAddons();
+        loadAddons(AppData.Paths.Addons.Custom);
         mainWindow.HandleCreated += (_,_)=>runLoadedAddons();
         Application.Run(mainWindow);
         appData.saveWindows();
@@ -80,6 +82,23 @@ static class Program
                     addon.luaScript.Compile(content);
                 }
             }
+        }
+    }
+    static void loadAddons(string path){
+        foreach (string dir in Directory.GetDirectories(path)){
+            Console.WriteLine("Loading addon: "+path);
+            var addon = new Addon();
+            addon.AddonPath = dir;
+            using (StreamReader stream = new(Path.Combine(dir,"info.json"))){
+                if (stream != null){
+                    try{
+                        addon.loadInfoFromStream(stream.BaseStream,false);
+                        addon.initAddonMethods();
+                    }catch{
+                        Console.WriteLine("Error to load "+path+"*");
+                    }
+                }
+            } addon.luaScript.Compile(File.ReadAllText(Path.Combine(dir,"script.lua")));
         }
     }
     private static void runLoadedAddons(){

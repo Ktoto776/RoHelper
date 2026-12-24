@@ -1,11 +1,11 @@
 ---@class LogLine
----@field Sender string#Отправитель строки лога, например: 'FLog::Output'
----@field Data string#Данные строки лога
 ---@field logLevel number#Уровень лога
----@field contextId string#Третий параметр этого лога
----@field timestamp number#Время(timestamp) в секундах этой строки лога
+---@field logType string#Тип лога, например: 'Info'
 ---@field TimeISO string#Время в формате ISO 8601
+---@field Data string#Данные строки лога
+---@field timestamp number#Время(timestamp) в секундах этой строки лога
+---@field contextId string#Третий параметр этого лога
 ---@field rawLine string#Необработанная строка этого лога
 ---@field timeTag number#Временная метка указанная внутри этой строки лога
----@field logType string#Тип лога, например: 'Info'
+---@field Sender string#Отправитель строки лога, например: 'FLog::Output'
 local LogLine={}

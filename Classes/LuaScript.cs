@@ -8,6 +8,7 @@ namespace RoHelper;
 
 class LuaScript
 {
+    public int RoHelperBuild{get=>Program.Build;}
     private const int DefaultAutoYieldCounter = 1000;
     private static string? luaCodeForGlobals;
     private static string getGlobalLuaCode(){

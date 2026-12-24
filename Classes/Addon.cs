@@ -4,6 +4,7 @@ using MoonSharp.Interpreter;
 namespace RoHelper;
 
 class Addon{
+    public string? AddonPath;
     private string theAddonName = "";
     private bool isLoadedPrivate = false;
     public bool isEmbedded = false;

@@ -44,6 +44,14 @@
                 "en":"Script permissions",
                 "ru":"Разрешения скрипта"
             }
+        },"RoHelperBuild":{
+            "memberType":"Property",
+            "isReadOnly":true,
+            "valueType":"number",
+            "Description":{
+                "en":"RoHelper build number",
+                "ru":"Номер сборки RoHelper"
+            }
         },"DisplayName":{
             "memberType":"Property",
             "isReadOnly":true,

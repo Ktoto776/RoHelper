@@ -75,8 +75,8 @@ end local HTTP = script:getHTTPService()
 -- print(HTTP:Fetch("https://google.com/lololoo"))
 
 print("Request")
-local res = HTTP:PostAsync("https://httpbin.org/delay/1","lol",{
-    -- ["Content-Type"]=""
+local res = HTTP:PostAsync("https://httpbin.org/delay/1","{}",{
+    ["Content-Type"]="application/json"
 })
 
 print("Content:",res.Content)
