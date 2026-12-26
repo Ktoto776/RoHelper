@@ -2,7 +2,7 @@
 
 namespace RoHelper;
 
-class LuaConsole
+public class LuaConsole
 {
     public static bool doHideGlobals = false;
     private LuaScript luaScript;

@@ -37,6 +37,28 @@ local function readfile(path,catchError)
     end
 end
 
+-- Я хочу чтоб definition файлы были в репозитории(хз зачем)
+-- Но меня бесит, что git каждый раз считает, что все definition файлы обновились.
+local doSort = true
+if doSort then
+    local oldPairs = pairs
+    function pairs(t)
+        local keys = {}
+        for k in oldPairs(t) do
+            table.insert(keys, k)
+        end
+        table.sort(keys)
+        local i = 0
+        return function()
+            i = i + 1
+            local k = keys[i]
+            if k ~= nil then
+                return k, t[k]
+            end
+        end
+    end
+end
+
 local json = require("json")
 local function JSONDecode(str)
     return json.decode(str)

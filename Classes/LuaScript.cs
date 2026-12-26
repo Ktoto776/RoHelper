@@ -6,7 +6,7 @@ using MoonSharp.Interpreter.Debugging;
 namespace RoHelper;
 
 
-class LuaScript
+public class LuaScript
 {
     public int RoHelperBuild{get=>Program.Build;}
     private const int DefaultAutoYieldCounter = 1000;
@@ -96,9 +96,20 @@ class LuaScript
     private bool isScrRunning = false;
     public bool isRunning{
         get=>isScrRunning;
-        set{ isScrRunning=value;
-            if (value) RunScript();
+        set{ if (value) RunScript();
             else StopScript();
+        }
+    }
+    public event EventHandler? isPausedChanged;
+    public ManualResetEventSlim _isntPaused =new();
+    public bool isPaused{
+        get=>!_isntPaused.IsSet;
+        set{
+            if (value){
+                _isntPaused.Reset();
+                skipThisCoroutine();
+            }else _isntPaused.Set();
+            isPausedChanged?.Invoke(this,EventArgs.Empty);
         }
     }
     public readonly object _lock = new object();
@@ -121,7 +132,16 @@ class LuaScript
     private CoreModules defaultModules = CoreModules.Preset_HardSandbox | CoreModules.Metatables |
             CoreModules.ErrorHandling | CoreModules.Coroutine | CoreModules.Json | CoreModules.OS_Time;
     public LuaConsole console;
+    public CancellationTokenSource CTS = new();
+    public CancellationToken cancellationToken;
+    private void WaitEvent(ManualResetEventSlim mre,TimeSpan? time =null){
+        WaitHandle[] list = [mre.WaitHandle, cancellationToken.WaitHandle];
+        if (time!=null)
+            WaitHandle.WaitAny(list,time.Value);
+        else WaitHandle.WaitAny(list);
+    }
     public LuaScript(){
+        cancellationToken = CTS.Token;
         luaScript = new(defaultModules);
         scriptMethods = new(this);
         console = new(this);
@@ -135,6 +155,7 @@ class LuaScript
                     lock (_lock) snapshot = Coroutines.ToArray();
                     foreach (Coroutine coroutine in snapshot){
                         if (!isScrRunning) break;
+                        _isntPaused.Wait();
                         bool Contains;
                         lock (_lock) Contains = Coroutines.Contains(coroutine);
                         if (Contains){
@@ -182,10 +203,10 @@ class LuaScript
                         if (nearWakeUp!=null){
                             TimeSpan time = (TimeSpan)(nearWakeUp-DateTime.UtcNow);
                             if (time>TimeSpan.FromMilliseconds(0)){
-                                _eventPausedUnlock.Wait(time);
+                                WaitEvent(_eventPausedUnlock,time);
                             }else Thread.Sleep(0);
-                        }else if (pausedCount==waitingCount) _eventPausedUnlock.Wait();
-                        else if (Count==0) _newCoroutineStarted.Wait();
+                        }else if (pausedCount==waitingCount) WaitEvent(_eventPausedUnlock);
+                        else if (Count==0) WaitEvent(_newCoroutineStarted);
                     }
                 }
             }
@@ -196,13 +217,16 @@ class LuaScript
             RunningCoroutine.AutoYieldCounter = 1;
         }
     }
+    public event EventHandler? scriptRunning;
     public void RunScript(){
         if (isScrRunning||MainFunction==null) return;
+        _isntPaused.Set();
         isScrRunning = true;
         DynValue coroutine = luaScript.CreateCoroutine(MainFunction);
         lock (_lock) Coroutines.Add(coroutine.Coroutine);
         _runningEvent.Set();
         _newCoroutineStarted.Set();
+        scriptRunning?.Invoke(this,EventArgs.Empty);
     }
     public event EventHandler? scriptStopped;
     public void StopScript(){
@@ -215,6 +239,7 @@ class LuaScript
             _PausedCoroutines = new();
             CoroutinesArgs = new();
         } skipThisCoroutine();
+        CTS.Cancel();
         scriptStopped?.Invoke(this,EventArgs.Empty);
     }
     public ScriptMethods scriptMethods;

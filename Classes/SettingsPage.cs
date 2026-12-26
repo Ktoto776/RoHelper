@@ -3,7 +3,7 @@ using MoonSharp.Interpreter;
 
 namespace RoHelper;
 
-abstract class BaseSetting<T>
+public abstract class BaseSetting<T>
 {
     public event EventHandler? ValueChanged;
     abstract public T value {get; set;}
@@ -43,7 +43,7 @@ abstract class BaseSetting<T>
     }
 }
 
-class IntSetting : BaseSetting<int>
+public class IntSetting : BaseSetting<int>
 {
     public TextBox textBox = new();
     override public int defaultValue{
@@ -74,7 +74,7 @@ class IntSetting : BaseSetting<int>
     }
 }
 
-class DoubleSetting : BaseSetting<double>
+public class DoubleSetting : BaseSetting<double>
 {
     public TextBox textBox = new();
     private double? parse(string text){
@@ -140,7 +140,7 @@ class FloatSetting : BaseSetting<float>
     }
 }
 
-class StringSetting : BaseSetting<string>
+public class StringSetting : BaseSetting<string>
 {
     public TextBox textBox = new();
     override public string defaultValue{
@@ -166,7 +166,7 @@ class StringSetting : BaseSetting<string>
     }
 }
 
-class SettingsPageGroup{
+public class SettingsPageGroup{
     public Panel parentContainer;
     public FlowLayoutPanel LayoutPanel = new FlowLayoutPanel{
         Margin=new Padding(),
@@ -216,7 +216,7 @@ class SettingsPageGroup{
     }
 }
 
-class SettingsPage
+public class SettingsPage
 {
     private List<SettingsPageGroup> Groups = [];
     public FlowLayoutPanel LayoutPanel = new FlowLayoutPanel{Margin=new Padding()};

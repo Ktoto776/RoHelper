@@ -3,7 +3,7 @@ using MoonSharp.Interpreter;
 
 namespace RoHelper;
 
-class Addon{
+public class Addon{
     public string? AddonPath;
     private string theAddonName = "";
     private bool isLoadedPrivate = false;
@@ -54,6 +54,7 @@ class Addon{
     public Button SettingsButton;
     public SettingsPanel settingsPanel;
     public SettingsPage settingsPage;
+    public LuaScriptControls scriptControls;
     public LuaScript luaScript = new();
     public LuaScript.LuaEvent settingsChanged;
     public void addonSettingsChanged(string groupName, string settingName, DynValue value){
@@ -65,6 +66,7 @@ class Addon{
         Program.mainWindow.leftAddonPanel.Controls.Add(SettingsButton);
         settingsPanel = Program.mainWindow.createSettingsPanel();
         settingsPage = settingsPanel.settingsPage;
+        scriptControls = new(this);
         // Functions
         SettingsButton.Click += (_,_)=>settingsPanel.Activate();
         loadedCheck();
@@ -208,7 +210,7 @@ static class JSONTypeGetter{
     }
 }
 
-class AddonJsonInfo{
+public class AddonJsonInfo{
     public string Name {get;set;} = "";
     public Dictionary<string,string>? DisplayName {get;set;}
     public string Author {get;set;} = "unknown";
@@ -219,19 +221,19 @@ class AddonJsonInfo{
     public string[]? UserPermissions {get;set;}
 }
 
-class AddonSettingsGroupJsonInfo{
+public class AddonSettingsGroupJsonInfo{
     public Dictionary<string,string>? groupDisplayName {get;set;}
     public Dictionary<string,AddonSettingJsonInfo> settings {get;set;} = new();
 }
 
-class AddonSettingJsonInfo{
+public class AddonSettingJsonInfo{
     public Dictionary<string,string>? DisplayName {get;set;}
     public string type {get;set;} = "bool";
     public JsonElement? defaultValue {get;set;}
 }
 
 [MoonSharpUserData]
-class LuaSetting{
+public class LuaSetting{
     private Func<DynValue> getValue;
     private Func<string> getDisplayName;
     private Action<DynValue>? setValue;

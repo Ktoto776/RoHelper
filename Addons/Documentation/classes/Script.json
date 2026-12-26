@@ -147,6 +147,81 @@
                 "en":"Returns HTTP service, throws error if userpermission isn't granted",
                 "ru":"Возвращает HTTP сервис, выкидывает ошибку если разрешение не выдано"
             }
+        },"ShowMessageBox":{
+            "memberType":"Method",
+            "isWithSelf":true,
+            "Args":[
+                {
+                    "name":"text",
+                    "type":"string",
+                    "description":{
+                        "en":"MessageBox text",
+                        "ru":"Текст окна"
+                    }
+                },{
+                    "name":"caption",
+                    "type":"string?",
+                    "description":{
+                        "en":"MessageBox caption",
+                        "ru":"Заголовок окна"
+                    }
+                }
+            ],
+            "Returns":[],
+            "Description":{
+                "en":"Displays a message box with text and waits for a user response",
+                "ru":"Показывает диалоговое окно с текстом, и ждёт ответа пользователя"
+            }
+        },"ShowWarnMessageBox":{
+            "memberType":"Method",
+            "isWithSelf":true,
+            "Args":[
+                {
+                    "name":"text",
+                    "type":"string",
+                    "description":{
+                        "en":"MessageBox text",
+                        "ru":"Текст окна"
+                    }
+                },{
+                    "name":"caption",
+                    "type":"string?",
+                    "description":{
+                        "en":"MessageBox caption",
+                        "ru":"Заголовок окна"
+                    }
+                }
+            ],
+            "Returns":[],
+            "Description":{
+                "en":"Displays a warning message box with text and waits for a user response",
+                "ru":"Показывает диалоговое окно пердупреждения с текстом, и ждёт ответа пользователя"
+            }
+        },"ShowErrorMessageBox":{
+            "memberType":"Method",
+            "isWithSelf":true,
+            "Args":[
+                {
+                    "name":"text",
+                    "type":"string",
+                    "description":{
+                        "en":"MessageBox text",
+                        "ru":"Текст окна"
+                    }
+                },{
+                    "name":"caption",
+                    "type":"string?",
+                    "description":{
+                        "en":"MessageBox caption",
+                        "ru":"Заголовок окна"
+                    }
+                }
+            ],
+            "Returns":[],
+            "Description":{
+                "en":"Displays a error message box with text and waits for a user response",
+                "ru":"Показывает диалоговое окно ошибки с текстом, и ждёт ответа пользователя"
+            }
         }
     }
 }

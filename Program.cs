@@ -63,6 +63,7 @@ static class Program
             var path = infoPath.Replace(EmbeddedAddonsSuffix,".");
             Console.WriteLine("Loading embedded addon: "+path+"*");
             var addon = new Addon();
+            addon.AddonPath = path;
             using (Stream? stream = assembly.GetManifestResourceStream(infoPath))
             {
                 if (stream != null){

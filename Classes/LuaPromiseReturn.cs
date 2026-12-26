@@ -3,7 +3,7 @@
 namespace RoHelper;
 
 [MoonSharpUserData]
-class LuaPromiseReturn{
+public class LuaPromiseReturn{
     private readonly object _lock = new object();
     [MoonSharpHidden]
     public Dictionary<LuaScript,HashSet<Coroutine>> pausedCoroutines = new();

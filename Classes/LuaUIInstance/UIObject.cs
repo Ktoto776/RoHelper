@@ -2,7 +2,7 @@ using MoonSharp.Interpreter;
 
 namespace RoHelper;
 
-abstract class UINode{
+public abstract class UINode{
     [MoonSharpHidden]
     public abstract Control control {get;}
     public string Name{
@@ -31,7 +31,7 @@ abstract class UINode{
     }
 }
 
-abstract class UIObject :UINode{
+public abstract class UIObject :UINode{
     private UINode? _parent;
     public UINode? Parent{
         get=>_parent;

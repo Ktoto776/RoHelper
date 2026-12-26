@@ -38,6 +38,13 @@ trayButton.Clicked:Connect(function()
     -- print(tostring(script.permissions:PermissionRequest("roblox.join_game")))
 end)
 
+local i = 1
+while true do
+    task.wait(1)
+    i = i+1
+    textX.Text = tostring(i)
+end
+
 -- while true do
 --     task.wait(1)
 --     print("LOL")

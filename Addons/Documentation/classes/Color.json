@@ -23,7 +23,7 @@
             "isReadOnly":true,
             "Description":{
                 "en":"Blue [0-255]",
-                "ru":"Зелёный [0-255]"
+                "ru":"Синий [0-255]"
             }
         },"Alpha":{
             "memberType":"Property",

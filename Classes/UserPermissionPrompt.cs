@@ -4,7 +4,7 @@ using System.Media;
 
 namespace RoHelper;
 
-class UserPermissionPromptForm : Form
+public class UserPermissionPromptForm : Form
 {
     public EventHandler? Decline;
     public EventHandler? Accept;
@@ -62,6 +62,7 @@ class UserPermissionPromptForm : Form
     public const int ButtonsHeightInPixels = 40;
     public UserPermissionPromptForm(ScriptMethods methods)
     {
+        MaximizeBox = false;
         Padding = new(0);
         FormBorderStyle = FormBorderStyle.FixedToolWindow;
         TopMost = true;
@@ -157,7 +158,7 @@ class UserPermissionPromptForm : Form
     }
 }
 
-class UserPermissionPrompt
+public class UserPermissionPrompt
 {
     public static double FormScale = 1;
     public UserPermissionPromptForm form {get; private set;}

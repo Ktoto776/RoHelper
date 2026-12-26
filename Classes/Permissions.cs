@@ -3,7 +3,7 @@ using MoonSharp.Interpreter;
 
 namespace RoHelper;
 
-class LuaPermissions{
+public class LuaPermissions{
     // [MoonSharpHidden]
     private LuaScript luaScript;
     public LuaPermissions(LuaScript luaScript){
@@ -13,6 +13,7 @@ class LuaPermissions{
                 Program.mainWindow.Invoke(window.form.Close);
             } activePromots.Clear();
             activePromptReturns.Clear();
+            OnceGrantedUserPermissions.Clear();
         };
     }
     [MoonSharpHidden]
@@ -35,7 +36,8 @@ class LuaPermissions{
     public object PermissionRequest(string userPermission){
         if (!RequiredUserPermissions.Contains(userPermission))
             return DynValue.False;
-        if (GrantedUserPermissions.Contains(userPermission))
+        if (GrantedUserPermissions.Contains(userPermission)||
+            OnceGrantedUserPermissions.Contains(userPermission))
             return DynValue.True;
         if (activePromptReturns.TryGetValue(userPermission,out var promiseReturn))
             return promiseReturn;
@@ -49,7 +51,6 @@ class LuaPermissions{
             activePromptReturns.Remove(userPermission);
         };
         prompt.form.AcceptOnce +=(_,_)=>{
-            GrantedUserPermissions.Add(userPermission);
             OnceGrantedUserPermissions.Add(userPermission);
             ret.Return([DynValue.True]);
         };
@@ -63,14 +64,10 @@ class LuaPermissions{
         return ret;
     }
     public bool isUserPermissionGranted(string permission){
-        return GrantedUserPermissions.Contains(permission);
+        return GrantedUserPermissions.Contains(permission)||OnceGrantedUserPermissions.Contains(permission);
     }
     public bool isPermissionGranted(string permission){
         return GrantedPermissions.Contains(permission);
     } [MoonSharpHidden]
     static public HashSet<string> registeredPermissions =["create.window","create.tray_button","os.time"];
-    [MoonSharpHidden]
-    static void registerPermission(string permission){
-        registeredPermissions.Add(permission);
-    }
 }

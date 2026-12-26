@@ -2,19 +2,16 @@
 ---@diagnostic disable: missing-return
 
 ---@class Window :UINode
----@field ClientSize PixelsSize#Размер внутренней области окна
----@field MinimumSize PixelsSize#Минимальный размер окна в пикселях
----@field isVisible boolean#Видно ли окно
----@field Text string#Заголовок этого окна
----@field MaximumSize PixelsSize#Максимальный размер окна в пикселях
 ---@field BackgroundColor Color#Цвет фона этого окна
----@field Size PixelsSize#Размер окна в пикселях
----@field isBorderFixed boolean#Зафиксирована ли граница окна
+---@field ClientSize PixelsSize#Размер внутренней области окна
 ---@field MaximazeBox boolean#Может ли пользователь увеличить окно на весь экран, игнорируется если установлен MaximumSize
+---@field MaximumSize PixelsSize#Максимальный размер окна в пикселях
+---@field MinimumSize PixelsSize#Минимальный размер окна в пикселях
+---@field Size PixelsSize#Размер окна в пикселях
+---@field Text string#Заголовок этого окна
+---@field isBorderFixed boolean#Зафиксирована ли граница окна
+---@field isVisible boolean#Видно ли окно
 local Window={}
-
---[[Удаляет окно]]
-function Window:Destroy()end
 
 --[[Запускается когда изменился размер внутренней области окна]]
 ---@diagnostic disable-next-line: undefined-doc-name
@@ -30,36 +27,8 @@ function Window.ClientSizeChanged:Once(callback) end
 
 function Window.ClientSizeChanged:Wait() end
 
---[[Запускается когда видимость окна изменилась]]
----@diagnostic disable-next-line: undefined-doc-name
----@type Event
-Window.VisibleChanged = {}
----Параллельно подключиться к событию
----@param callback fun(isVisible: boolean)
-function Window.VisibleChanged:Connect(callback) end
----Параллельно подключиться к событию, но на 1 запуск
----@param callback fun(isVisible: boolean)
-function Window.VisibleChanged:Once(callback) end
----Подождать пока запустится событие
----@return boolean isVisible #Видно ли окно
-function Window.VisibleChanged:Wait() end
-
---[[Запускается когда изменился максимальный размер окна]]
----@diagnostic disable-next-line: undefined-doc-name
----@type Event
-Window.MaximumSizeChanged = {}
----Параллельно подключиться к событию
----@param callback fun(MaximumSize: PixelsSize)
-function Window.MaximumSizeChanged:Connect(callback) end
----Параллельно подключиться к событию, но на 1 запуск
----@param callback fun(MaximumSize: PixelsSize)
-function Window.MaximumSizeChanged:Once(callback) end
----Подождать пока запустится событие
----@return PixelsSize MaximumSize
-function Window.MaximumSizeChanged:Wait() end
-
---[[Скрывает окно]]
-function Window:Hide()end
+--[[Удаляет окно]]
+function Window:Destroy()end
 
 --[[Запускается когда окно удалено]]
 ---@diagnostic disable-next-line: undefined-doc-name
@@ -75,19 +44,22 @@ function Window.Destroying:Once(callback) end
 
 function Window.Destroying:Wait() end
 
---[[Запускается когда изменился размер окна]]
+--[[Скрывает окно]]
+function Window:Hide()end
+
+--[[Запускается когда изменился максимальный размер окна]]
 ---@diagnostic disable-next-line: undefined-doc-name
 ---@type Event
-Window.SizeChanged = {}
+Window.MaximumSizeChanged = {}
 ---Параллельно подключиться к событию
----@param callback fun(Size: PixelsSize)
-function Window.SizeChanged:Connect(callback) end
+---@param callback fun(MaximumSize: PixelsSize)
+function Window.MaximumSizeChanged:Connect(callback) end
 ---Параллельно подключиться к событию, но на 1 запуск
----@param callback fun(Size: PixelsSize)
-function Window.SizeChanged:Once(callback) end
+---@param callback fun(MaximumSize: PixelsSize)
+function Window.MaximumSizeChanged:Once(callback) end
 ---Подождать пока запустится событие
----@return PixelsSize Size
-function Window.SizeChanged:Wait() end
+---@return PixelsSize MaximumSize
+function Window.MaximumSizeChanged:Wait() end
 
 --[[Запускается когда изменился минимальный размер окна]]
 ---@diagnostic disable-next-line: undefined-doc-name
@@ -105,3 +77,31 @@ function Window.MinimumSizeChanged:Wait() end
 
 --[[Показывает окно]]
 function Window:Show()end
+
+--[[Запускается когда изменился размер окна]]
+---@diagnostic disable-next-line: undefined-doc-name
+---@type Event
+Window.SizeChanged = {}
+---Параллельно подключиться к событию
+---@param callback fun(Size: PixelsSize)
+function Window.SizeChanged:Connect(callback) end
+---Параллельно подключиться к событию, но на 1 запуск
+---@param callback fun(Size: PixelsSize)
+function Window.SizeChanged:Once(callback) end
+---Подождать пока запустится событие
+---@return PixelsSize Size
+function Window.SizeChanged:Wait() end
+
+--[[Запускается когда видимость окна изменилась]]
+---@diagnostic disable-next-line: undefined-doc-name
+---@type Event
+Window.VisibleChanged = {}
+---Параллельно подключиться к событию
+---@param callback fun(isVisible: boolean)
+function Window.VisibleChanged:Connect(callback) end
+---Параллельно подключиться к событию, но на 1 запуск
+---@param callback fun(isVisible: boolean)
+function Window.VisibleChanged:Once(callback) end
+---Подождать пока запустится событие
+---@return boolean isVisible #Видно ли окно
+function Window.VisibleChanged:Wait() end

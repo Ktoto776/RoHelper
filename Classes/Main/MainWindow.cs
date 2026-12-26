@@ -4,7 +4,7 @@ using System.Xml.Serialization;
 
 namespace RoHelper;
 
-class SettingsPanel
+public class SettingsPanel
 {
     private const int NameHeight = 33;
     private static Dictionary<Panel,SettingsPanel> parentSelected = new Dictionary<Panel,SettingsPanel>();
@@ -52,7 +52,7 @@ class SettingsPanel
     }
 }
 
-class MainWindow : Form
+public class MainWindow : Form
 {
     const int leftPanelWidth = 150;
     const int leftButtonHeight = 50;

@@ -3,7 +3,7 @@ using MoonSharp.Interpreter;
 
 namespace RoHelper;
 
-class ScriptWindowForm : Form
+public class ScriptWindowForm : Form
 {
     private ScriptWindow scriptWindow;
     private string? SaveName;
@@ -65,7 +65,7 @@ class ScriptWindowForm : Form
     }
 }
 
-class ScriptWindow :UINode
+public class ScriptWindow :UINode
 {
     [MoonSharpHidden]
     public ScriptMethods methods;

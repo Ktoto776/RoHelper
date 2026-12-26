@@ -1,7 +1,7 @@
 ﻿using MoonSharp.Interpreter;
 namespace RoHelper;
 
-class ScriptMethods{
+public class ScriptMethods{
     public LuaScript.LuaEvent? addonSettingsChanged;
     public Dictionary<string,Dictionary<string,LuaSetting>>? settings;
     public LuaPermissions? permissions;
@@ -68,6 +68,52 @@ class ScriptMethods{
             return DynValue.FromObject(script.luaScript,_http);
         } return DynValue.FromObject(script.luaScript,
             new CSharpLuaError("Error to destroy window. Window is already destroyed."));
+    }
+    public LuaPromiseReturn ShowMessageBox(string Text,string? Header){
+        string header;
+        if (Header!=null)
+            header = DisplayName+": "+Header;
+        else header = DisplayName;
+        LuaPromiseReturn promise = new();
+        Program.mainWindow.Invoke(() =>
+            Task.Run(() =>{
+                MessageBox.Show(Text,header);
+                promise.Return([]);
+            })
+        );
+        return promise;
+    }
+    public LuaPromiseReturn ShowWarnMessageBox(string Text,string? Header){
+        string header;
+        if (Header!=null)
+            header = DisplayName+": "+Header;
+        else header = DisplayName;
+        LuaPromiseReturn promise = new();
+        Program.mainWindow.Invoke(() =>
+            Task.Run(() =>{
+                MessageBox.Show(Text,header,
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                promise.Return([]);
+            })
+        );
+        return promise;
+    }
+    public LuaPromiseReturn ShowErrorMessageBox(string Text,string? Header){
+        string header;
+        if (Header!=null)
+            header = DisplayName+": "+Header;
+        else header = DisplayName;
+        LuaPromiseReturn promise = new();
+        Program.mainWindow.Invoke(() =>
+            Task.Run(() =>{
+                MessageBox.Show(Text,header,
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                promise.Return([]);
+            })
+        );
+        return promise;
     }
     public ScriptMethods(LuaScript script){
         this.script = script;
