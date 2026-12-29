@@ -9,7 +9,8 @@
         "create.tray_button",
         "create.window",
         "os.time",
-        "read_logs.all"
+        "read_logs.all",
+        "roblox-api.experience"
     ],
     "UserPermissions":[
         "roblox.join_game",

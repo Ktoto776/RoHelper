@@ -1,0 +1,30 @@
+{
+    "ClassName":"ExperienceAPI",
+    "Members":{
+        "GetServersByPlaceID":{
+            "memberType":"Method",
+            "isWithSelf":true,
+            "Args":[
+                {
+                    "name":"PlaceID",
+                    "type":"string"
+                }
+            ],
+            "Returns":[
+                {
+                    "name":"Servers",
+                    "type":"table?",
+                    "generics":["number","ServerData"],
+                    "description":{
+                        "en":"Servers in this place, nil = place isn't exist",
+                        "ru":"Сервера в этом плейсе, nil = плейса не существует"
+                    }
+                }
+            ],
+            "Description":{
+                "en":"Returns place servers by placeID",
+                "ru":"Получает сервера плейса по ID плейса"
+            }
+        }
+    }
+}

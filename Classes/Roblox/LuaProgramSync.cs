@@ -3,6 +3,7 @@ using MoonSharp.Interpreter;
 
 namespace RoHelper;
 
+// Возможно кстати оно не только под РБ будет.
 [MoonSharpUserData]
 class LuaProgramSync{
     private ScriptMethods scriptMethods;
@@ -66,5 +67,20 @@ class LuaProgramSync{
     [MoonSharpHidden]
     public static void _initClass(){
         LuaPermissions.registeredPermissions.Add("roblox.join_game");
+    }
+    public DynValue? Users{
+        get{
+            if (scriptMethods.permissions.isPermissionGranted("roblox-api.users")){
+                return RobloxAPI.Users.luaValue;
+            }else return null;
+        }
+    }
+    public DynValue Experience{
+        get{ Console.WriteLine("Get");
+            if (scriptMethods.permissions!=null&&scriptMethods.permissions.isPermissionGranted("roblox-api.experience")){
+                Console.WriteLine(RobloxAPI.Experience.luaValue.Type);
+                return RobloxAPI.Experience.luaValue;
+            }else return DynValue.Nil;
+        }
     }
 }

@@ -64,6 +64,24 @@
                 "en":"Enters the game via a deeplink",
                 "ru":"Заходит в игру через deeplink"
             }
+        },"Users":{
+            "memberType":"Property",
+            "valueType":"UsersAPI",
+            "Permissions":["roblox-api.users"],
+            "isReadOnly":true,
+            "Description":{
+                "en":"Roblox API for working with players. If there is no permission, it will be =nil",
+                "ru":"API роблокса для работы с игроками. Если нету разрешения, будет равен nil"
+            }
+        },"Experience":{
+            "memberType":"Property",
+            "valueType":"ExperienceAPI",
+            "Permissions":["roblox-api.experience"],
+            "isReadOnly":true,
+            "Description":{
+                "en":"Roblox API for working with experiences. If there is no permission, it will be =nil",
+                "ru":"API роблокса для работы с играми. Если нету разрешения, будет равен nil"
+            }
         }
     }
 }

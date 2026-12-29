@@ -2,6 +2,9 @@
 print(Color.new(1,1,1).ToString()) --> RoHelper.LuaColor
 print(Color.new(1,1,1).GetHashCode()) --> number
 
+print(script.permissions:isPermissionGranted("roblox-api.experience"))
+print("!",typeof(Roblox.Experience),Roblox.Experience.Test)
+
 local trayButton = script:getTrayMenuButton()
 local window = script:createWindow("")
 

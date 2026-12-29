@@ -365,6 +365,8 @@ public class LuaScript
         [typeof(LuaColor_Creator)]="ColorCreator",
         [typeof(LuaHTTP)]="HTTP",
         [typeof(LuaHttpResponse)]="HTTPResponse",
+        [typeof(RobloxAPI.Users)]="UsersAPI",
+        [typeof(RobloxAPI.Experience)]="ExperienceAPI",
     }; public static string GetLuaClassName(Type t){
         if (typesNameInLua.TryGetValue(t,out var typeName)) return typeName;
         return "unknown";

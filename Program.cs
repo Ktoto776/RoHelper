@@ -41,7 +41,9 @@ static class Program
         UserData.RegisterType(typeof(UIInstanceCreator));
         // UI Types
         UserData.RegisterType<LuaTextLabel>();
+        apiHTTP._init();
         LuaProgramSync._initClass();
+        RobloxAPI.addPermissions();
         LogReader.StartReader();
         loadEmbeddedAddons();
         loadAddons(AppData.Paths.Addons.Custom);

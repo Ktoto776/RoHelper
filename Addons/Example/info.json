@@ -15,7 +15,9 @@
         "read_logs.join_event",
         "roblox.joined_server",
         "read_logs.left_event",
-        "read_logs.teleport_events"
+        "read_logs.teleport_events",
+        "roblox-api.users",
+        "roblox-api.experience"
     ],
     "UserPermissions":[
         "roblox.join_game",
